@@ -1,40 +1,49 @@
 ---
 import acgclogo from '../assets/acgc-logo.png';
 import logo from '../assets/logo.png';
+import background from '../assets/background.png';
 ---
 
 <div id="container">
+	<img id="background" class="anim-fade-in" src={background.src} alt="" fetchpriority="high" />
 	<main>
 		<section id="banner">
-			<img id="banner-img" src={logo.src} />
-			<img id="acgc-logo" src={acgclogo.src} />
+			<img id="banner-img" class="anim-fade-in" src={logo.src} alt="" />
+			<img
+				id="acgc-logo"
+				class="anim-logo-in"
+				src={acgclogo.src}
+				alt="Ateneo College Glee Club logo"
+			/>
 		</section>
 		<section id="header">
-			<h1 id="org-name">Ateneo de Manila College Glee Club</h1>
-			<p id="org-desc">The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence.</p>
+			<h1 id="org-name" class="anim-fade-in" style="--delay: 0.3s">Ateneo de Manila College Glee Club</h1>
+			<p id="org-desc" class="anim-fade-in" style="--delay: 0.45s">
+				The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence.
+			</p>
 		</section>
 	</main>
 </div>
 
 <style>
-	#background {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
-	}
-
-	#container {
-	}
-
 	main {
 		height: 100%;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
+	}
+
+	#background {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 102vw;
+		height: 102vh;
+		z-index: -1;
+		object-fit: cover;
+		object-position: center;
+		filter: blur(8px);
 	}
 
 	#banner-img {
@@ -47,23 +56,32 @@ import logo from '../assets/logo.png';
 	#acgc-logo {
 		position: relative;
 		top: -230px;
-		max-width: 400px;
+		max-width: min(400px, 100%);
 		object-fit: contain;
 		display: block;
 		margin-left: auto;
 		margin-right: auto;
 		margin-bottom: -300px;
-		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 1.0));
+		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 1));
 	}
 
 	#org-name {
 		text-align: center;
+		font-family: 'Cormorant Garamond', Georgia, serif;
 		font-size: 50px;
-		margin-bottom: -10;
+		color: white;
+		filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 1));
+		font-weight: 600;
+		line-height: 1.05;
+		margin-bottom: -10px;
+		text-wrap: balance;
 	}
 
 	#org-desc {
 		text-align: center;
 		font-size: larger;
+		color: white;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 1));
 	}
 </style>

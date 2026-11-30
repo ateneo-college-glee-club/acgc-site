@@ -1,0 +1,53 @@
+/* Entrance animations */
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes logo-in {
+	from {
+		opacity: 0;
+		transform: scale(0.92);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.anim-fade-in {
+	animation: fade-in 2s ease both;
+}
+
+.anim-logo-in {
+	animation: logo-in 2s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
+}
+
+.anim-rise {
+	animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.anim-fade-in,
+	.anim-logo-in,
+	.anim-rise {
+		opacity: 1;
+		transform: none;
+		animation: none;
+	}
+}
