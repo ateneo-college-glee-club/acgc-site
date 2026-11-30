@@ -1,26 +1,40 @@
 ---
 import acgclogo from '../assets/acgc-logo.png';
-import logo from '../assets/logo.png';
+import bannertest from '../assets/bannertest.jpg';
 import background from '../assets/background.png';
 ---
 
 <div id="container">
-	<img id="background" class="anim-fade-in" src={background.src} alt="" fetchpriority="high" />
+	<img id="background" 
+		class="anim-fade-in unselectable" 
+		src={background.src} 
+		alt="" 
+		fetchpriority="high"
+		draggable="false"
+	/>
 	<main>
 		<section id="banner">
-			<img id="banner-img" class="anim-fade-in" src={logo.src} alt="" />
-			<img
-				id="acgc-logo"
-				class="anim-logo-in"
-				src={acgclogo.src}
-				alt="Ateneo College Glee Club logo"
+			<img id="banner-img" 
+				class="anim-fade-in unselectable" 
+				src={bannertest.src} 
+				alt="" 
+				draggable="false"
 			/>
 		</section>
 		<section id="header">
-			<h1 id="org-name" class="anim-fade-in" style="--delay: 0.3s">Ateneo de Manila College Glee Club</h1>
-			<p id="org-desc" class="anim-fade-in" style="--delay: 0.45s">
-				The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence.
-			</p>
+			<img
+				id="acgc-logo"
+				class="anim-logo-in unselectable"
+				src={acgclogo.src}
+				alt="Ateneo College Glee Club logo"
+				draggable="false"
+			/>
+			<div>
+				<h1 id="org-name" class="anim-rise-in" style="--delay: 0.3s">Ateneo de Manila College Glee Club</h1>
+				<p id="org-desc" class="anim-rise-in" style="--delay: 0.45s">
+					The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence.
+				</p>
+			</div>
 		</section>
 	</main>
 </div>
@@ -33,6 +47,17 @@ import background from '../assets/background.png';
 		justify-content: center;
 	}
 
+	#header {
+		position: relative;
+		top: -230px;
+		left: -14;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+	}
+
 	#background {
 		position: fixed;
 		top: 50%;
@@ -43,25 +68,24 @@ import background from '../assets/background.png';
 		z-index: -1;
 		object-fit: cover;
 		object-position: center;
-		filter: blur(8px);
+		filter: blur(8px) saturate(80%);
 	}
 
 	#banner-img {
-		height: 300px;
+		height: 360px;
 		width: 100%;
 		object-fit: cover;
-		mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+		object-position: center 64%;
+		mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+		filter: grayscale(80%) sepia(35%) hue-rotate(180deg) saturate(140%);
 	}
 
 	#acgc-logo {
 		position: relative;
-		top: -230px;
+		top: -24;
 		max-width: min(400px, 100%);
 		object-fit: contain;
 		display: block;
-		margin-left: auto;
-		margin-right: auto;
-		margin-bottom: -300px;
 		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 1));
 	}
 

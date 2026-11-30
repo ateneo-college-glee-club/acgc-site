@@ -38,8 +38,13 @@
 	animation: logo-in 2s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
 
-.anim-rise {
+.anim-rise-in {
 	animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+}
+
+.unselectable {
+	user-select: none;
+	-webkit-user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
