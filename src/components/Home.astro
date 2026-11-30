@@ -1,0 +1,69 @@
+---
+import acgclogo from '../assets/acgc-logo.png';
+import logo from '../assets/logo.png';
+---
+
+<div id="container">
+	<main>
+		<section id="banner">
+			<img id="banner-img" src={logo.src} />
+			<img id="acgc-logo" src={acgclogo.src} />
+		</section>
+		<section id="header">
+			<h1 id="org-name">Ateneo de Manila College Glee Club</h1>
+			<p id="org-desc">The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence.</p>
+		</section>
+	</main>
+</div>
+
+<style>
+	#background {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		filter: blur(100px);
+	}
+
+	#container {
+	}
+
+	main {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	#banner-img {
+		height: 300px;
+		width: 100%;
+		object-fit: cover;
+		mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+	}
+
+	#acgc-logo {
+		position: relative;
+		top: -230px;
+		max-width: 400px;
+		object-fit: contain;
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+		margin-bottom: -300px;
+		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 1.0));
+	}
+
+	#org-name {
+		text-align: center;
+		font-size: 50px;
+		margin-bottom: -10;
+	}
+
+	#org-desc {
+		text-align: center;
+		font-size: larger;
+	}
+</style>
