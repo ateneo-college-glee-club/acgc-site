@@ -50,7 +50,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.anim-fade-in,
 	.anim-logo-in,
-	.anim-rise {
+	.anim-rise-in {
 		opacity: 1;
 		transform: none;
 		animation: none;
