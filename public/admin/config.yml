@@ -9,14 +9,65 @@ media_folder: src/assets/images
 public_folder: src/assets/images
 
 collections:
-  - name: "blog" # Used in routes, e.g., /admin/collections/blog
-    label: "Blog" # Used in the UI
-    folder: "src/content/blog" # The path to the folder where the documents are stored
-    create: true # Allow users to create new documents in this collection
-    fields: # The fields for each document, usually in frontmatter
-      - { label: "Layout", name: "layout", widget: "hidden", default: "blog" }
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Featured Image", name: "thumbnail", widget: "image" }
-      - { label: "Rating (scale of 1-5)", name: "rating", widget: "number" }
-      - { label: "Body", name: "body", widget: "markdown" }
+  - label: "Information"
+    name: "info"
+    folder: "src/content/info"
+    create: false
+    fields:
+      - { label: "Season", name: "season", widget: "number"}
+      - { label: "Description", name: "description", widget: "string"}
+      - { label: "Vision", name: "vision", widget: "string"}
+      - { label: "Mission", name: "mission", widget: "string"}
+      - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
+      - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
+      - { label: "Packages", name: "packages", widget: "file"}
+  - label: "History"
+    name: "history"
+    folder: "src/content/history"
+    create: true
+    fields:
+      - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
+      - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
+      - { label: "Years of Activity", name: "years-of-act", widget: "string"}
+      - label: "Notable Works"
+        name: "notable-works"
+        widget: "list"
+        required: false
+        summary: "{{fields.year}} — {{fields.event}}"
+        fields:
+          - { label: "Event / Competition", name: "event", widget: "string" }
+          - { label: "Award / Achievement", name: "achievement", widget: "string", required: false }
+          - { label: "Year", name: "year", widget: "number" }
+  - label: "Performances"
+    name: "performances"
+    folder: "src/content/performances"
+    create: true
+    fields: 
+      - { label: "Name", name: "name", widget: "string"}
+      - { label: "Type", name: "type", widget: "select", options: ["Major Work", "Event"]}
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}"}
+      - { label: "Description", name: "description", widget: "string", required: false}
+      - { label: "Conductor's Name", name: "conductor-name", widget: "string", required: false}
+      - label: "Images"
+        name: "images"
+        widget: "list"
+        required: false
+        field: { label: "Image", name: "image", widget: "image" }
+      - { label: "Video link", name: "video-link", widget: "string", required: false}
+  - label: "Announcements"
+    name: "announcements"
+    folder: "src/content/announcements"
+    create: true
+    fields:
+      - { label: "Title", name: "title", widget: "string"}
+      - { label: "Description", name: "description", widget: "string"}
+      - label: "Images"
+        name: "images"
+        widget: "list"
+        required: false
+        field: { label: "Image", name: "image", widget: "image" }
+      - label: "Links"
+        name: "links"
+        widget: "list"
+        required: false
+        field: { label: "Link", name: "link", widget: "string"}

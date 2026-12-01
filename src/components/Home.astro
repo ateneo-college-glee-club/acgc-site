@@ -3,6 +3,10 @@ import { Image } from 'astro:assets';
 import acgclogo from '../assets/acgc-logo.png';
 import bannertest from '../assets/bannertest.jpg';
 import background from '../assets/background.png';
+
+import { getCollection } from 'astro:content';
+const [infoEntry] = await getCollection("info");
+const info = infoEntry?.data;
 ---
 
 <div id="container">
@@ -44,7 +48,7 @@ import background from '../assets/background.png';
 			<div>
 				<h1 id="org-name" class="anim-rise-in" style="--delay: 0.3s">Ateneo de Manila College Glee Club</h1>
 				<p id="org-desc" class="anim-rise-in" style="--delay: 0.45s">
-					The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence.
+					{info.description}
 				</p>
 			</div>
 		</section>
