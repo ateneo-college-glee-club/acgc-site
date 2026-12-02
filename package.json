@@ -12,6 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "@iconify-json/lucide": "^1.2.163",
+    "@splidejs/splide": "^4.1.4",
+    "astro": "^7.4.13",
+    "astro-icon": "^1.2.0"
   }
 }

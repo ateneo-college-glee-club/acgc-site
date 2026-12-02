@@ -1,0 +1,73 @@
+---
+import { getCollection } from "astro:content";
+
+const [infoEntry] = await getCollection("info");
+const info = infoEntry?.data;
+---
+<section class="mission-vision">
+  <div class="sub-container">
+    <h2 class="header anim-rise-in" style="--delay: 0.6s">Mission</h2>
+    <p class="body anim-rise-in" style="--delay: 0.75s">{info.mission}</p>
+  </div>
+  <div class="sub-container">
+    <h2 class="header anim-rise-in" style="--delay: 0.7s">Vision</h2>
+    <p class="body anim-rise-in" style="--delay: 0.85s">{info.vision}</p>
+  </div>
+</section>
+
+<style>
+  .mission-vision {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    width: min(1100px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    margin-top: 0;
+    padding: 2.5rem 1rem 5rem;
+    text-align: center;
+  }
+
+  .sub-container {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .header {
+    width: 100%;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: white;
+  }
+
+  .body {
+    max-width: 46ch;
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  @media (max-width: 900px) {
+    .mission-vision {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2.5rem;
+      padding-bottom: 4rem;
+    }
+
+    .header {
+      font-size: clamp(1.9rem, 9vw, 2.6rem);
+    }
+  }
+</style>

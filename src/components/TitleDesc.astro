@@ -1,0 +1,47 @@
+---
+import LinksList from "./LinksList.astro";
+
+interface Props {
+  links?: string[];
+  title: string;
+  description: string;
+}
+
+const { 
+  links,
+  title,
+  description
+} = Astro.props;
+---
+
+<div>
+  <h2 class="title">{title}</h2>
+  <p class="body">{description}</p>
+  {links && <LinksList links={links}/>}
+</div>
+
+<style>
+  .title {
+		margin: 0 0 0.85rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+		font-weight: 700;
+		line-height: 1.06;
+		color: #fff;
+		text-wrap: balance;
+	}
+
+	.body {
+		margin: 0;
+		max-width: 62ch;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.15rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
+	}
+  @media (max-width: 900px) {
+		.title {
+			font-size: clamp(1.7rem, 8.5vw, 2.4rem);
+		}
+	}
+</style>

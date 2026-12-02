@@ -1,0 +1,162 @@
+---
+import { Icon } from 'astro-icon/components';
+import '@splidejs/splide/css/core';
+
+interface Props {
+	count: number;
+	gap?: string;
+	label: string;
+	autoplay?: boolean;
+	loop?: boolean;
+	variant?: 'bar' | 'overlay';
+	options?: Record<string, unknown>;
+	class?: string;
+}
+
+const {
+	count,
+	gap = '12rem',
+	label,
+	autoplay = false,
+	loop = true,
+	variant = 'bar',
+	options = {},
+	class: className,
+} = Astro.props;
+---
+
+<div
+	class:list={['splide slideshow', `slideshow--${variant}`, className]}
+	data-splide-config={JSON.stringify({
+		perPage: 1,
+		gap: gap,
+		speed: 1200,
+		type: loop ? 'loop' : 'slide',
+		arrows: false,
+		pagination: true,
+		autoplay: autoplay,
+		interval: 5000,
+		pauseOnHover: true,
+		pauseOnFocus: true,
+		i18n: {
+			prev: `Previous ${label}`,
+			next: `Next ${label}`,
+		},
+		...options,
+	})}
+>
+	<div class="splide__track">
+		<ul class="splide__list">
+			<slot />
+		</ul>
+	</div>
+</div>
+
+<script>
+	import Splide from '@splidejs/splide';
+
+	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	document.querySelectorAll<HTMLElement>('[data-splide-config]').forEach((el) => {
+		if (el.dataset.mounted) return;
+		el.dataset.mounted = 'true';
+
+		const rawConfig = el.dataset.splideConfig ?? '{}';
+		const config = JSON.parse(rawConfig) as Record<string, unknown> & {
+			autoplay?: boolean;
+		};
+
+		if (prefersReducedMotion) config.autoplay = false;
+
+		new Splide(el, config).mount();
+	});
+</script>
+
+<style>
+	.splide.slideshow {
+		visibility: visible;
+	}
+
+	.slideshow--bar .slideshow__controls {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+
+	.slideshow__arrow {
+		display: grid;
+		place-items: center;
+		width: 38px;
+		height: 38px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.07);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.slideshow__arrow:hover,
+	.slideshow__arrow:focus-visible {
+		background: #9ed8f2;
+		color: #0d1b26;
+	}
+
+	.slideshow--overlay .slideshow__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+}
+
+	.slideshow--overlay .slideshow__arrow--prev {
+		left: 0.65rem;
+	}
+
+	.slideshow--overlay .slideshow__arrow--next {
+		right: 0.65rem;
+	}
+
+	.slideshow__dots {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.slideshow--overlay .slideshow__dots {
+		position: absolute;
+		left: 50%;
+		bottom: 0.7rem;
+		z-index: 2;
+		transform: translateX(-50%);
+	}
+
+	.slideshow :global(.splide__pagination__page) {
+		width: 10px;
+		height: 10px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.5);
+		cursor: pointer;
+	}
+
+	.slideshow :global(.splide__pagination__page.is-active) {
+		background: #9ed8f2;
+	}
+
+	.slideshow :global(.splide__pagination) {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.slideshow :global(.splide__pagination li) {
+		margin: 0;
+	}
+</style>
