@@ -20,7 +20,7 @@ collections:
       - { label: "Mission", name: "mission", widget: "string"}
       - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
       - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
-      - { label: "Packages", name: "packages", widget: "file"}
+      - { label: "Packages", name: "packages", widget: "file", required: false}
   - label: "History"
     name: "history"
     folder: "src/content/history"

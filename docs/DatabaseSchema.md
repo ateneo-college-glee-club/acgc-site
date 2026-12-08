@@ -1,0 +1,148 @@
+# Database Schema
+
+This site does not use a traditional database. Content is stored as Markdown files with YAML frontmatter under `src/content/`, and the schema is defined in two places:
+
+- **`public/admin/config.yml`** — the Decap CMS configuration. It defines the collections and fields that editors see in the `/admin` panel and controls how entries are written.
+- **`src/content.config.ts`** — the Astro content collection schemas (Zod). They validate the frontmatter at build time and define the types used in the site.
+
+Both files should be kept in sync. If a field is added, renamed, or changes type in `config.yml`, update `src/content.config.ts` as well.
+
+## Global Configuration
+
+| Setting | Value | Meaning |
+| --- | --- | --- |
+| `backend.name` | `github` | Content is committed to GitHub via the Decap GitHub backend. |
+| `backend.repo` | `ateneo-college-glee-club/acgc-site` | Repository that stores the content. |
+| `backend.branch` | `main` | Branch that Decap commits to. |
+| `local_backend` | `true` | Enables the local backend (`npx decap-server`) for development without GitHub OAuth. |
+| `media_folder` | `src/assets/images` | Folder where uploaded media is stored. |
+| `public_folder` | `src/assets/images` | Path prefix written into frontmatter for uploaded media. |
+
+Each collection maps to a folder of Markdown files. The filename (without `.md`) acts as the entry ID used by Astro's content loader.
+
+## Collections
+
+### `info` — Information
+
+- **Folder:** `src/content/info`
+- **Create new entries:** disabled (`create: false`); this is a single, site-wide info entry (currently `general.md`).
+
+| Field | Widget | Required | Astro type | Notes |
+| --- | --- | --- | --- | --- |
+| `season` | number | yes | `number` | Current season number. |
+| `description` | string | yes | `string` | Short description shown on the home page. |
+| `vision` | string | yes | `string` | Organization vision. |
+| `mission` | string | yes | `string` | Organization mission. |
+| `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
+| `conductor-name` | string | yes | `string` | Name of the current conductor. |
+| `packages` | file | no | `string` (optional) | Link/path to a downloadable file. |
+
+Example frontmatter:
+
+```yaml
+---
+season: 106
+description: >
+  The oldest university choir in the Philippines, celebrating 105 years of
+  Musical Excellence.
+vision: |
+  Vision vision vision
+mission: |
+  Mission mission mission
+conductor-image: src/assets/images/ui.png
+conductor-name: Ms. Phoebe Bitoon-Fajardo
+packages: /uploads/sample-packages.pdf
+---
+```
+
+### `history` — History
+
+- **Folder:** `src/content/history`
+- **Create new entries:** enabled.
+
+| Field | Widget | Required | Astro type | Notes |
+| --- | --- | --- | --- | --- |
+| `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
+| `conductor-name` | string | yes | `string` | Name of the conductor for this period. |
+| `years-of-act` | string | yes | `string` | Years of activity (for example, `2010–2015`). |
+| `notable-works` | list (object) | no | `array<object>` | Optional list of achievements. |
+| `notable-works[].event` | string | yes | `string` | Event or competition. |
+| `notable-works[].achievement` | string | no | `string` (optional) | Award or achievement. |
+| `notable-works[].year` | number | yes | `number` | Year of the event/achievement. |
+
+The CMS list summary is rendered as `{{fields.year}} — {{fields.event}}`.
+
+Example frontmatter:
+
+```yaml
+---
+conductor-image: src/assets/images/conductor.jpg
+conductor-name: Ms. Phoebe Bitoon-Fajardo
+years-of-act: "2015–2020"
+notable-works:
+  - event: National Choral Competition
+    achievement: First Place
+    year: 2018
+  - event: International Choir Festival
+    year: 2019
+---
+```
+
+### `performances` — Performances
+
+- **Folder:** `src/content/performances`
+- **Create new entries:** enabled.
+
+| Field | Widget | Required | Astro type | Notes |
+| --- | --- | --- | --- | --- |
+| `name` | string | yes | `string` | Name of the performance. |
+| `type` | select | yes | `"Major Work" \| "Event"` | One of `Major Work` or `Event`. |
+| `date` | datetime | yes | `Date` | Date-only picker (`YYYY-MM-DD`), defaults to the current date, coerced to a `Date` by Astro. |
+| `description` | string | no | `string` (optional) | Description of the performance. |
+| `conductor-name` | string | no | `string` (optional) | Conductor for this performance, if different from the current one. |
+| `images` | list (image) | no | `string[]` (optional) | List of gallery image paths. |
+| `video-link` | string | no | `string` (optional) | URL to a video recording. |
+
+Example frontmatter:
+
+```yaml
+---
+name: Season 106 Launch Concert
+type: Major Work
+date: 2026-09-15
+description: Opening concert of the season.
+conductor-name: Ms. Phoebe Bitoon-Fajardo
+images:
+  - src/assets/images/uploads/concert-1.jpg
+  - src/assets/images/uploads/concert-2.jpg
+video-link: https://www.youtube.com/watch?v=example
+---
+```
+
+### `announcements` — Announcements
+
+- **Folder:** `src/content/announcements`
+- **Create new entries:** enabled.
+
+| Field | Widget | Required | Astro type | Notes |
+| --- | --- | --- | --- | --- |
+| `title` | string | yes | `string` | Announcement headline. |
+| `description` | string | yes | `string` | Body/summary text. |
+| `images` | list (image) | no | `string[]` (optional) | Attached images. |
+| `links` | list (string) | no | `string[]` (optional) | Related links. |
+
+Example frontmatter:
+
+```yaml
+---
+title: "Season 106 Auditions"
+description: "The Ateneo de Manila College Glee Club is holding auditions for Season 106."
+images: ["bannertest.jpg", "background.png"]
+links: ["https://www.facebook.com/ateneocollegegleeclub"]
+---
+```
+
+## Schema Notes
+
+- **Media paths:** `media_folder` and `public_folder` are both `src/assets/images`. Uploaded images referenced from frontmatter are therefore stored and referenced using that same source path.
+- **Optional fields** (`required: false` in the CMS) must also be marked `.optional()` in the Astro schemas; otherwise a missing value fails the build.

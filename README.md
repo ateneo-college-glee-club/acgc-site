@@ -41,6 +41,26 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## ✍️ Running Decap CMS locally
+
+The CMS uses Decap's local backend (`local_backend: true` in `public/admin/config.yml`), so it needs two processes running at the same time.
+
+Terminal 1 — Decap proxy server (serves the CMS backend on `localhost:8081`):
+
+```sh
+npx decap-server
+```
+
+Terminal 2 — Astro dev server:
+
+```sh
+npm run dev
+```
+
+Then open <http://localhost:4321/admin/> and click **Login** to edit content locally. Files are written directly to `src/content/` and `src/assets/images/`.
+
+> Optional: install the proxy locally with `npm install -D decap-server` so `npx decap-server` uses a pinned version.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

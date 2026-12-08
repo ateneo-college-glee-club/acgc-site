@@ -26,7 +26,7 @@ const history = defineCollection({
         z.object({
           event: z.string(),
           achievement: z.string().optional(),
-          year: z.string(),
+          year: z.number(),
         })
       )
       .optional(),
