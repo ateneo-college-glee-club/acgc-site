@@ -31,54 +31,50 @@
   }));
   ---
 
-  <section class="announcements anim-rise-in" style="--delay: 0.5s" aria-label="Announcements">
-    <div class="announcements__inner">
-      <h2 class="announcements__title"><span>What's New</span></h2>
-      {
-        slides.length === 0 ? (
-          <p class="announcements__empty">No announcements at the moment.</p>
-        ) : (
-          <Slideshow
-            autoplay
-            loop
-            count={slides.length}
-            label="announcement"
-            options={{
-              noDrag: '.announcement__gallery, .announcement__gallery *',
-              autoHeight: true,
-            }}
-          >
-            {slides.map((slide, index) => (
-              <li class="splide__slide announcement-slide"> 
-                <article
-                  class:list={[
-                    'announcement',
-                    { 'announcement--no-images': slide.images.length === 0 },
-                  ]}
-                >
-                  <TitleDesc
-                    title={slide.title}
-                    description={slide.description}
-                    links={slide.links}
-                  />
+  {slides.length > 0 && (
+    <section class="announcements anim-rise-in" style="--delay: 0.5s" aria-label="Announcements">
+      <div class="announcements__inner">
+        <h2 class="announcements__title"><span>What's New</span></h2>
+        <Slideshow
+          autoplay
+          loop
+          count={slides.length}
+          label="announcement"
+          options={{
+            noDrag: '.announcement__gallery, .announcement__gallery *',
+            autoHeight: true,
+          }}
+        >
+          {slides.map((slide, index) => (
+            <li class="splide__slide announcement-slide"> 
+              <article
+                class:list={[
+                  'announcement',
+                  { 'announcement--no-images': slide.images.length === 0 },
+                ]}
+              >
+                <TitleDesc
+                  title={slide.title}
+                  description={slide.description}
+                  links={slide.links}
+                />
 
-                  {slide.images.length > 0 && (
-                    <div class="announcement__gallery">
-                      <ImageSlideshow
-                        images={slide.images}
-                        autoplay
-                        loop
-                      />
-                    </div>
-                  )}
-                </article>
-              </li>
-            ))}
-          </Slideshow>
-        )
-      }
-    </div>
-  </section>
+                {slide.images.length > 0 && (
+                  <div class="announcement__gallery">
+                    <ImageSlideshow
+                      images={slide.images}
+                      autoplay
+                      loop
+                    />
+                  </div>
+                )}
+              </article>
+            </li>
+          ))}
+        </Slideshow>
+      </div>
+    </section>
+  )}
 
   <style>
     .announcements {
@@ -121,13 +117,6 @@
       flex: 1 1 0;
       height: 0.5px;
       background: #d5e7eb;
-    }
-
-    .announcements__empty {
-      margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.7);
     }
 
     .announcement-slide {
