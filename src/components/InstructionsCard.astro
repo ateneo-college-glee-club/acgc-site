@@ -1,0 +1,55 @@
+---
+interface Props {
+	/** Step number shown at the top of the card. */
+	number: number;
+	/** Step heading, e.g. "Reach Out". */
+	title: string;
+	/** Step description. */
+	text: string;
+}
+
+const { number, title, text } = Astro.props;
+---
+
+<article class="instructions-card">
+	<p class="instructions-card__number" aria-hidden="true">{number}</p>
+	<h3 class="instructions-card__title">{title}</h3>
+	<p class="instructions-card__text">{text}</p>
+</article>
+
+<style>
+	.instructions-card {
+		padding: 1.5rem 1.25rem;
+		border-radius: 16px;
+		background: rgba(0, 0, 0, 0.22);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		text-align: center;
+	}
+
+	.instructions-card__number {
+		margin: 0 0 0.5rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 2rem;
+		font-weight: 700;
+		line-height: 1;
+		color: #9ed8f2;
+	}
+
+	.instructions-card__title {
+		margin: 0 0 0.6rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.35rem;
+		font-weight: 700;
+		line-height: 1.15;
+		color: #fff;
+	}
+
+	.instructions-card__text {
+		margin: 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.05rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
+	}
+</style>

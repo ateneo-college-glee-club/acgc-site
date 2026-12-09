@@ -6,6 +6,9 @@ import icon from 'astro-icon';
 // https://astro.build/config
 export default defineConfig({
 	integrations: [icon()],
+	redirects: {
+		'/about': '/book-us',
+	},
 	vite: {
     plugins: [tailwindcss()],
   },

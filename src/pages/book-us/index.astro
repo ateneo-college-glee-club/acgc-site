@@ -1,0 +1,214 @@
+---
+import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import MainLayout from "../../layouts/MainLayout.astro";
+import PageTitleDesc from "../../components/PageTitleDesc.astro";
+import BigLink from "../../components/BigLink.astro";
+import InstructionsCard from "../../components/InstructionsCard.astro";
+import PackageCard from "../../components/PackageCard.astro";
+
+const [infoEntry] = await getCollection("info");
+const info = infoEntry?.data;
+
+const socialLinks = [
+	{
+		label: "Instagram",
+		href: info?.instagram ?? "",
+		icon: "simple-icons:instagram",
+		color: "#e1306c",
+		external: true,
+	},
+	{
+		label: "Facebook",
+		href: info?.facebook ?? "",
+		icon: "simple-icons:facebook",
+		color: "#1877f2",
+		external: true,
+	},
+	{
+		label: "TikTok",
+		href: info?.tiktok ?? "",
+		icon: "simple-icons:tiktok",
+		color: "#000000",
+		external: true,
+	},
+	{
+		label: "Email",
+		href: info?.email ? `mailto:${info.email}` : "",
+		icon: "lucide:mail",
+		color: "#ff2400",
+		external: false,
+	},
+].filter((link) => link.href !== "");
+
+const steps = [
+	{
+		title: "Reach Out",
+		text: "Send us an email or message us on any of our social media pages to let us know you'd like to book the ACGC for your event.",
+	},
+	{
+		title: "Tell Us About Your Event",
+		text: "Share your event date, venue, and program details so we can recommend a package and repertoire that fit your occasion.",
+	},
+	{
+		title: "Confirm Your Booking",
+		text: "We'll coordinate with you on the final program and requirements, then confirm your booking. We can't wait to perform for you!",
+	},
+];
+---
+
+<MainLayout>
+	<PageTitleDesc
+		title="Book Us"
+		description="Invite us to perform at your event. Here's how to reach us and view our packages."
+	/>
+	<main class="page">
+		<section class="book-section anim-rise-in" style="--delay: 0.4s" aria-labelledby="how-to-book">
+			<h2 class="section-title" id="how-to-book"><span>How to Book</span></h2>
+			<div class="steps">
+				{
+						steps.map((step, index) => (
+							<InstructionsCard
+								number={index + 1}
+								title={step.title}
+								text={step.text}
+							/>
+						))
+					}
+			</div>
+		</section>
+
+		<section class="book-section anim-rise-in" style="--delay: 0.5s" aria-labelledby="packages">
+			<h2 class="section-title" id="packages"><span>Packages</span></h2>
+			<PackageCard packagesHref={info?.packages} />
+		</section>
+
+		<section class="book-section anim-rise-in" style="--delay: 0.6s" aria-labelledby="contact-us">
+			<h2 class="section-title" id="contact-us"><span>Contact Us</span></h2>
+			<p class="section-text">
+				Questions about booking, availability, or packages? Reach us through
+				any of the channels below — email is the fastest way to start a booking
+				inquiry.
+			</p>
+			{
+				info?.email && (
+					<p class="email-line">
+						<Icon name="lucide:mail" class="email-line__icon" />
+						<a href={`mailto:${info.email}`}>{info.email}</a>
+					</p>
+				)
+			}
+			{
+				socialLinks.length > 0 && (
+					<ul class="social-links">
+						{socialLinks.map((link) => (
+							<li>
+								<BigLink
+									href={link.href}
+									label={link.label}
+									icon={link.icon}
+									color={link.color}
+									external={link.external}
+								/>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</section>
+	</main>
+</MainLayout>
+
+<style>
+	.page {
+		width: min(1100px, calc(100% - 2.5rem));
+		margin-inline: auto;
+		padding: 1.5rem 1rem 4rem;
+	}
+
+	.book-section {
+		margin-top: clamp(2rem, 5vw, 3.5rem);
+		text-align: center;
+	}
+
+	.section-title {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 1.75rem);
+		margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.6rem, 3vw, 2.25rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: #d5e7eb;
+		white-space: nowrap;
+	}
+
+	.section-title::before,
+	.section-title::after {
+		content: '';
+		flex: 1 1 0;
+		height: 0.5px;
+		background: #d5e7eb;
+	}
+
+	.section-text {
+		margin: 0 auto 1.5rem;
+		max-width: 62ch;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.15rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.steps {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1rem, 2.5vw, 2rem);
+	}
+
+	.email-line {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		margin: 0 0 1.75rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.3rem;
+		font-weight: 700;
+		overflow-wrap: anywhere;
+	}
+
+	.email-line__icon {
+		width: 1.4rem;
+		height: 1.4rem;
+		flex: none;
+		color: #9ed8f2;
+	}
+
+	.email-line a {
+		color: #fff;
+		text-underline-offset: 0.2em;
+	}
+
+	.email-line a:hover {
+		color: #9ed8f2;
+	}
+
+	.social-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1.25rem 1.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (max-width: 900px) {
+		.steps {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

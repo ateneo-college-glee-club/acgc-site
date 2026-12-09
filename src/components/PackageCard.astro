@@ -1,0 +1,120 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	/** Link to the packages file (CMS info "packages" field). Omit for the placeholder text. */
+	packagesHref?: string;
+}
+
+const { packagesHref } = Astro.props;
+const isExternal = packagesHref?.startsWith('http') ?? false;
+---
+
+<article class="package-card">
+	<Icon name="lucide:package" class="package-card__icon" />
+	<div class="package-card__details">
+		<h3 class="package-card__title">Performance Packages</h3>
+		<p class="package-card__text">
+			View our available packages for events and performances, and compare
+			options to find the one that best fits your program.
+		</p>
+	</div>
+	{
+		packagesHref ? (
+			<a
+				class="package-card__link"
+				href={packagesHref}
+				target={isExternal ? '_blank' : undefined}
+				rel={isExternal ? 'noopener noreferrer' : undefined}
+			>
+				View packages
+			</a>
+		) : (
+			<p class="package-card__soon">
+				Packages coming soon — message us for details in the meantime.
+			</p>
+		)
+	}
+</article>
+
+<style>
+	.package-card {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 2.5vw, 1.75rem);
+		box-sizing: border-box;
+		width: min(680px, 100%);
+		margin-inline: auto;
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border-radius: 16px;
+		background: rgba(0, 0, 0, 0.22);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		text-align: left;
+	}
+
+	.package-card__icon {
+		width: 2.75rem;
+		height: 2.75rem;
+		flex: none;
+		color: #9ed8f2;
+	}
+
+	.package-card__details {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.package-card__title {
+		margin: 0 0 0.4rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.1;
+		color: #fff;
+	}
+
+	.package-card__text,
+	.package-card__soon {
+		margin: 0;
+		max-width: 62ch;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.package-card__link {
+		flex: none;
+		padding: 0.55rem 1.25rem;
+		border-radius: 999px;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.05rem;
+		font-weight: 700;
+		white-space: nowrap;
+		color: #9ed8f2;
+		text-decoration: none;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.package-card__link:hover,
+	.package-card__link:focus-visible {
+		background: #9ed8f2;
+		color: #0d1b26;
+	}
+
+	@media (max-width: 900px) {
+		.package-card {
+			flex-direction: column;
+			text-align: center;
+		}
+
+		.package-card__details {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+	}
+</style>
