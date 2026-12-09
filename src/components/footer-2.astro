@@ -1,0 +1,79 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+import { cn } from "@/lib/utils"
+import { Icon } from "@/components/ui/icon"
+import { Logo, LogoText } from "@/components/ui/logo"
+import { Section, SectionContainer } from "@/components/ui/section"
+import { Separator } from "@/components/ui/separator"
+
+type Props = HTMLAttributes<"footer"> & {
+  brandName: string
+  brandHref: string
+  description: string
+  links: {
+    label: string
+    href: string
+  }[]
+  socials: {
+    label: string
+    href: string
+    icon?: string
+  }[]
+  copyright: string
+  navigationLabel: string
+}
+
+const {
+  class: className,
+  brandName,
+  brandHref,
+  description,
+  links,
+  socials,
+  copyright,
+  navigationLabel,
+  ...props
+} = Astro.props
+---
+
+<footer class={cn("", className)} {...props}>
+  <Section class="py-12 lg:py-16">
+    <SectionContainer class="flex flex-col items-center gap-8 text-center">
+      <Logo href={brandHref}>
+        <LogoText>{brandName}</LogoText>
+      </Logo>
+      <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
+        {description}
+      </p>
+      <nav
+        aria-label={navigationLabel}
+        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+      >
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      {socials.length > 0 && (
+        <div class="flex items-center justify-center gap-3">
+          {socials.map((social) => (
+            <a
+              href={social.href}
+              class="text-muted-foreground transition-colors hover:text-foreground"
+              aria-label={social.label}
+            >
+              <Icon name={social.icon} href={social.href} class="size-4" />
+            </a>
+          ))}
+        </div>
+      )}
+      <Separator />
+      <p class="text-sm text-muted-foreground">{copyright}</p>
+    </SectionContainer>
+  </Section>
+</footer>
