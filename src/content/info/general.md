@@ -10,4 +10,8 @@ mission: |
 conductor-image: src/assets/images/ui.png
 conductor-name: Ms. Phoebe Bitoon-Fajardo
 packages: /uploads/sample-packages.pdf
+instagram: "https://www.instagram.com/ateneocollegegleeclub/"
+facebook: "https://www.facebook.com/ateneocollegegleeclub"
+tiktok: "https://www.tiktok.com/@ateneocollegegleeclub"
+email: "acgc.college.org@student.ateneo.edu"
 ---

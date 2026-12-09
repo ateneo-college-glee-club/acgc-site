@@ -1,0 +1,108 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  href: string;
+  label: string;
+  icon: string;
+  /** Brand color for the circle. */
+  color?: string;
+  /** Opens in a new tab. Set to false for mailto: and internal links. */
+  external?: boolean;
+}
+
+const { href, label, icon, color = '#9ed8f2', external = false } = Astro.props;
+---
+
+<a
+  class="big-link"
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  aria-label={label}
+  style={`--brand: ${color}`}
+>
+  <span class="big-link__circle">
+    <Icon name={icon} width={32} height={32} aria-hidden="true" />
+  </span>
+  <span class="big-link__label">{label}</span>
+</a>
+
+<style>
+  .big-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .big-link__circle {
+    display: grid;
+    place-items: center;
+    width: clamp(64px, 18vw, 76px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .big-link__label {
+    max-width: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .big-link:hover .big-link__circle,
+  .big-link:focus-visible .big-link__circle {
+    transform: scale(1.1);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .big-link:hover .big-link__label,
+  .big-link:focus-visible .big-link__label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Keyboard focus only, so mouse clicks don't leave a ring behind. */
+  .big-link:focus-visible .big-link__circle {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  /* Touch devices and small screens have no hover, so keep labels visible. */
+  @media (hover: none), (max-width: 900px) {
+    .big-link__label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .big-link__circle,
+    .big-link__label {
+      transition: none;
+    }
+
+    .big-link:hover .big-link__circle,
+    .big-link:focus-visible .big-link__circle {
+      transform: none;
+    }
+  }
+</style>

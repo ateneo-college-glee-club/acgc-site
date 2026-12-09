@@ -7,6 +7,7 @@ import background from '../assets/background.png';
 import { getCollection } from 'astro:content';
 import MissionVision from './MissionVision.astro';
 import Announcement from './Announcement.astro';
+import SocialMedia from './SocialMedia.astro';
 const [infoEntry] = await getCollection("info");
 const info = infoEntry?.data;
 ---
@@ -55,6 +56,7 @@ const info = infoEntry?.data;
 			</div>
 		</section>
 		<Announcement/>
+		<SocialMedia/>
 		<MissionVision/>
 	</main>
 </div>

@@ -21,6 +21,10 @@ collections:
       - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
       - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
       - { label: "Packages", name: "packages", widget: "file", required: false}
+      - { label: "Instagram", name: "instagram", widget: "string", required: false, hint: "Full profile URL, e.g. https://www.instagram.com/yourpage" }
+      - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "Full page URL, e.g. https://www.facebook.com/yourpage" }
+      - { label: "TikTok", name: "tiktok", widget: "string", required: false, hint: "Full profile URL, e.g. https://www.tiktok.com/@yourpage" }
+      - { label: "Email", name: "email", widget: "string", required: false, hint: "Email address, e.g. name@example.com" }
   - label: "History"
     name: "history"
     folder: "src/content/history"
@@ -70,4 +74,7 @@ collections:
         name: "links"
         widget: "list"
         required: false
-        field: { label: "Link", name: "link", widget: "string"}
+        summary: "{{fields.name}} → {{fields.url}}"
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "URL", name: "url", widget: "string" }

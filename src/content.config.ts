@@ -2,6 +2,11 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
+// Social fields are optional. They accept a valid URL/email or an empty
+// string so officers can clear a value in the CMS without breaking the build.
+const optionalUrl = z.union([z.string().url(), z.literal("")]).optional();
+const optionalEmail = z.union([z.string().email(), z.literal("")]).optional();
+
 const info = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/info" }),
   schema: z.object({
@@ -12,6 +17,10 @@ const info = defineCollection({
     "conductor-image": z.string(),
     "conductor-name": z.string(),
     packages: z.string().optional(),
+    instagram: optionalUrl,
+    facebook: optionalUrl,
+    tiktok: optionalUrl,
+    email: optionalEmail,
   }),
 });
 

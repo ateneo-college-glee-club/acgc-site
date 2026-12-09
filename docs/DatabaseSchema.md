@@ -36,6 +36,10 @@ Each collection maps to a folder of Markdown files. The filename (without `.md`)
 | `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
 | `conductor-name` | string | yes | `string` | Name of the current conductor. |
 | `packages` | file | no | `string` (optional) | Link/path to a downloadable file. |
+| `instagram` | string | no | `string` (optional) | Instagram profile URL. |
+| `facebook` | string | no | `string` (optional) | Facebook page URL. |
+| `tiktok` | string | no | `string` (optional) | TikTok profile URL. |
+| `email` | string | no | `string` (optional) | Contact email address. |
 
 Example frontmatter:
 
@@ -52,6 +56,10 @@ mission: |
 conductor-image: src/assets/images/ui.png
 conductor-name: Ms. Phoebe Bitoon-Fajardo
 packages: /uploads/sample-packages.pdf
+instagram: https://www.instagram.com/yourpage
+facebook: https://www.facebook.com/yourpage
+tiktok: https://www.tiktok.com/@yourpage
+email: name@example.com
 ---
 ```
 
@@ -129,7 +137,9 @@ video-link: https://www.youtube.com/watch?v=example
 | `title` | string | yes | `string` | Announcement headline. |
 | `description` | string | yes | `string` | Body/summary text. |
 | `images` | list (image) | no | `string[]` (optional) | Attached images. |
-| `links` | list (string) | no | `string[]` (optional) | Related links. |
+| `links` | list (object) | no | `{ name: string; url: string }[]` (optional) | Related links. |
+| `links[].name` | string | yes | `string` | Display name for the link. |
+| `links[].url` | string | yes | `string` | Link URL. |
 
 Example frontmatter:
 
@@ -138,7 +148,9 @@ Example frontmatter:
 title: "Season 106 Auditions"
 description: "The Ateneo de Manila College Glee Club is holding auditions for Season 106."
 images: ["bannertest.jpg", "background.png"]
-links: ["https://www.facebook.com/ateneocollegegleeclub"]
+links:
+  - name: "Facebook"
+    url: "https://www.facebook.com/ateneocollegegleeclub"
 ---
 ```
 
