@@ -5,7 +5,7 @@ const links = [
 	{ label: "Home", href: "/" },
 	{ label: "History", href: "/history/" },
 	{ label: "Performances", href: "/performances/" },
-	{ label: "Book Us", href: "/book-us/" },
+	{ label: "Book Us", href: "/book-us/", cta: true },
 ];
 
 const normalize = (path: string) =>
@@ -41,7 +41,13 @@ const isActive = (href: string) => normalize(href) === currentPath;
 					<li>
 						<a
 							href={link.href}
-							class:list={["nav__link", { "nav__link--active": isActive(link.href) }]}
+							class:list={[
+								"nav__link",
+								{
+									"nav__link--active": isActive(link.href),
+									"nav__link--cta": "cta" in link && link.cta,
+								},
+							]}
 							aria-current={isActive(link.href) ? "page" : undefined}
 						>
 							{link.label}
@@ -71,7 +77,13 @@ const isActive = (href: string) => normalize(href) === currentPath;
 					<li>
 						<a
 							href={link.href}
-							class:list={["mobile-nav__link", { "mobile-nav__link--active": isActive(link.href) }]}
+							class:list={[
+								"mobile-nav__link",
+								{
+									"mobile-nav__link--active": isActive(link.href),
+									"mobile-nav__link--cta": "cta" in link && link.cta,
+								},
+							]}
 							aria-current={isActive(link.href) ? "page" : undefined}
 						>
 							{link.label}
@@ -173,6 +185,17 @@ const isActive = (href: string) => normalize(href) === currentPath;
 		color: #0e2a47;
 	}
 
+	.nav__link--cta {
+		background: #9ed8f2;
+		color: #0e2a47;
+		font-weight: 700;
+	}
+
+	.nav__link--cta:hover {
+		background: #b9e5f8;
+		color: #0e2a47;
+	}
+
 	.nav__link:focus-visible,
 	.brand:focus-visible,
 	.mobile-nav__link:focus-visible,
@@ -249,6 +272,17 @@ const isActive = (href: string) => normalize(href) === currentPath;
 
 	.mobile-nav__link--active {
 		background: rgba(255, 255, 255, 0.92);
+		color: #0e2a47;
+	}
+
+	.mobile-nav__link--cta {
+		background: #9ed8f2;
+		color: #0e2a47;
+		font-weight: 700;
+	}
+
+	.mobile-nav__link--cta:hover {
+		background: #b9e5f8;
 		color: #0e2a47;
 	}
 
