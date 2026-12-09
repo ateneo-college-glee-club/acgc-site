@@ -2,7 +2,7 @@
 import Link from './Link.astro';
 
 interface Props {
-  links: string[];
+  links: { name: string; url: string }[];
 }
 
 const { links } = Astro.props;
@@ -12,7 +12,7 @@ const { links } = Astro.props;
   <ul class="links">
     {links.map((link) => (
       <li>
-        <Link link={link} />
+        <Link name={link.name} link={link.url} />
       </li>
     ))}
   </ul>

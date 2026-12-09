@@ -3,9 +3,10 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
   link: string;
+  name?: string;
 }
 
-const { link } = Astro.props;
+const { link, name } = Astro.props;
 
 function linkLabel(url: string) {
 	try {
@@ -22,7 +23,7 @@ function linkLabel(url: string) {
   target="_blank"
   rel="noopener noreferrer"
 >
-  <span>{linkLabel(link)}</span>
+  <span>{name ?? linkLabel(link)}</span>
   <Icon
     name="lucide:arrow-up-right"
     width={13}

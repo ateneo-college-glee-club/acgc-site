@@ -52,7 +52,14 @@ const announcements = defineCollection({
     title: z.string(),
     description: z.string(),
     images: z.array(z.string()).optional(),
-    links: z.array(z.string()).optional(),
+    links: z
+      .array(
+        z.object({
+          name: z.string(),
+          url: z.string().url(),
+        })
+      )
+      .optional(),
   }),
 });
 
