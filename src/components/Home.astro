@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import background from '../assets/background.png';
-
 import Hero from './Hero.astro';
 import MissionVision from './MissionVision.astro';
 import Announcement from './Announcement.astro';
@@ -9,17 +6,6 @@ import SocialMedia from './SocialMedia.astro';
 ---
 
 <div id="container">
-	<Image
-		id="background"
-		class="anim-fade-in unselectable"
-		src={background}
-		alt=""
-		width={1280}
-		format="webp"
-		quality={65}
-		loading="eager"
-		draggable="false"
-	/>
 	<main>
 		<Hero />
 		
@@ -38,30 +24,9 @@ import SocialMedia from './SocialMedia.astro';
 		min-height: 100svh;
 	}
 
-	#background {
-		position: fixed;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		width: 102vw;
-		height: 102svh;
-		z-index: -1;
-		object-fit: cover;
-		object-position: center;
-		filter: blur(8px) saturate(80%);
-	}
-
 	@media (max-width: 900px) {
 		main {
 			overflow-x: clip;
-		}
-
-		#background {
-			top: 50%;
-			left: 50%;
-			width: 106vw;
-			height: 106svh;
-			transform: translate(-50%, -50%);
 		}
 	}
 </style>

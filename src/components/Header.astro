@@ -1,0 +1,264 @@
+---
+import acgcLogo from "../assets/acgc-logo.png";
+
+const links = [
+	{ label: "Home", href: "/" },
+	{ label: "History", href: "/history/" },
+	{ label: "Performances", href: "/performances/" },
+	{ label: "About Us", href: "/about/" },
+];
+
+const normalize = (path: string) =>
+	path.replace(/\/+$/, "") || "/";
+
+const currentPath = normalize(Astro.url.pathname);
+const isActive = (href: string) => normalize(href) === currentPath;
+---
+
+<header class="site-header">
+	<a
+		href="/"
+		class="brand"
+		aria-label="ACGC — Ateneo College Glee Club home"
+		aria-current={isActive("/") ? "page" : undefined}
+	>
+		<img
+			class="brand__logo unselectable"
+			src={acgcLogo.src}
+			alt=""
+			width="40"
+			height="40"
+			loading="eager"
+			draggable="false"
+		/>
+		<span>ACGC</span>
+	</a>
+
+	<nav class="nav" aria-label="Primary">
+		<ul class="nav__list">
+			{
+				links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							class:list={["nav__link", { "nav__link--active": isActive(link.href) }]}
+							aria-current={isActive(link.href) ? "page" : undefined}
+						>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+
+	<button
+		type="button"
+		class="menu-button"
+		aria-expanded="false"
+		aria-controls="mobile-nav"
+		aria-label="Open menu"
+	>
+		<span class="menu-button__bar"></span>
+		<span class="menu-button__bar"></span>
+		<span class="menu-button__bar"></span>
+	</button>
+
+	<nav id="mobile-nav" class="mobile-nav" aria-label="Primary" hidden>
+		<ul class="mobile-nav__list">
+			{
+				links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							class:list={["mobile-nav__link", { "mobile-nav__link--active": isActive(link.href) }]}
+							aria-current={isActive(link.href) ? "page" : undefined}
+						>
+							{link.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>(".menu-button");
+	const menu = document.getElementById("mobile-nav");
+
+	button?.addEventListener("click", () => {
+		if (!menu) return;
+		const isOpen = !menu.hidden;
+		menu.hidden = isOpen;
+		button.setAttribute("aria-expanded", String(!isOpen));
+		button.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+		button.classList.toggle("menu-button--open", !isOpen);
+	});
+</script>
+
+<style>
+	.site-header {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem);
+		background: rgba(14, 42, 71, 0.72);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);	
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.6rem, 3vw, 2rem);
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		line-height: 1;
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.brand:hover {
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.brand__logo {
+		width: 2.25rem;
+		height: 2.25rem;
+		object-fit: contain;
+		flex-shrink: 0;
+	}
+
+	.nav__list {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.nav__link {
+		display: inline-block;
+		padding: 0.5rem 1rem;
+		border-radius: 999px;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.15rem;
+		font-weight: 600;
+		line-height: 1.2;
+		color: rgba(255, 255, 255, 0.88);
+		text-decoration: none;
+		transition: background-color 0.2s ease, color 0.2s ease;
+	}
+
+	.nav__link:hover {
+		background: rgba(255, 255, 255, 0.14);
+		color: #fff;
+	}
+
+	.nav__link--active {
+		background: rgba(255, 255, 255, 0.92);
+		color: #0e2a47;
+	}
+
+	.nav__link--active:hover {
+		background: #fff;
+		color: #0e2a47;
+	}
+
+	.nav__link:focus-visible,
+	.brand:focus-visible,
+	.mobile-nav__link:focus-visible,
+	.menu-button:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
+
+	.menu-button {
+		display: none;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		border-radius: 0.5rem;
+		background: transparent;
+		cursor: pointer;
+	}
+
+	.menu-button__bar {
+		display: block;
+		width: 20px;
+		height: 2px;
+		background: #fff;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	.menu-button--open .menu-button__bar:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	.menu-button--open .menu-button__bar:nth-child(2) {
+		opacity: 0;
+	}
+
+	.menu-button--open .menu-button__bar:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	.mobile-nav {
+		position: absolute;
+		inset: 100% 0 auto;
+		background: rgba(14, 42, 71, 0.97);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+	}
+
+	.mobile-nav__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0.75rem 1.25rem 1.25rem;
+		list-style: none;
+	}
+
+	.mobile-nav__link {
+		display: block;
+		padding: 0.75rem 1rem;
+		border-radius: 0.5rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.3rem;
+		font-weight: 600;
+		color: rgba(255, 255, 255, 0.88);
+		text-decoration: none;
+	}
+
+	.mobile-nav__link:hover {
+		background: rgba(255, 255, 255, 0.14);
+		color: #fff;
+	}
+
+	.mobile-nav__link--active {
+		background: rgba(255, 255, 255, 0.92);
+		color: #0e2a47;
+	}
+
+	@media (max-width: 640px) {
+		.nav {
+			display: none;
+		}
+
+		.menu-button {
+			display: flex;
+		}
+	}
+</style>

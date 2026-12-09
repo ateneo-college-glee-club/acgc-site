@@ -1,0 +1,27 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import TitleDesc from "../../components/TitleDesc.astro";
+---
+
+<MainLayout>
+	<main class="page">
+		<TitleDesc
+			title="History"
+			description="The Ateneo College Glee Club is the oldest university choir in the Philippines. This page will tell the story of its founding, milestones, and 105 years of musical excellence."
+		/>
+	</main>
+</MainLayout>
+
+<style>
+	.page {
+		width: min(1100px, calc(100% - 2.5rem));
+		margin-inline: auto;
+		padding: 3rem 1rem 4rem;
+	}
+
+	@media (max-width: 900px) {
+		.page {
+			padding-top: 2.5rem;
+		}
+	}
+</style>

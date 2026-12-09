@@ -1,0 +1,29 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import TitleDesc from "../../components/TitleDesc.astro";
+import MissionVision from "../../components/MissionVision.astro";
+---
+
+<MainLayout>
+	<main class="page">
+		<TitleDesc
+			title="About Us"
+			description="Learn more about the Ateneo College Glee Club, its members, and its mission."
+		/>
+		<MissionVision />
+	</main>
+</MainLayout>
+
+<style>
+	.page {
+		width: min(1100px, calc(100% - 2.5rem));
+		margin-inline: auto;
+		padding: 3rem 1rem 4rem;
+	}
+
+	@media (max-width: 900px) {
+		.page {
+			padding-top: 2.5rem;
+		}
+	}
+</style>

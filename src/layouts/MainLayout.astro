@@ -2,7 +2,9 @@
 import { Image } from 'astro:assets';
 import '../styles/global.css';
 import Footer2Block from "@/components/footer-2.astro"
+import Header from "@/components/Header.astro"
 import acgcLogo from '../assets/acgc-logo.png';
+import background from '../assets/background.png';
 ---
 
 <!doctype html>
@@ -22,6 +24,18 @@ import acgcLogo from '../assets/acgc-logo.png';
 		<title>Ateneo College Glee Club</title>
 	</head>
 	<body>
+		<Image
+			id="background"
+			class="anim-fade-in unselectable"
+			src={background}
+			alt=""
+			width={1280}
+			format="webp"
+			quality={65}
+			loading="eager"
+			draggable="false"
+		/>
+		<Header />
 		<slot />
 
 		<div class="footer-logo-wrap" aria-hidden="false">
@@ -72,6 +86,30 @@ import acgcLogo from '../assets/acgc-logo.png';
 </html>
 
 <style>
+	body {
+		padding-top: 3.5rem;
+	}
+
+	#background {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 102vw;
+		height: 102svh;
+		z-index: -1;
+		object-fit: cover;
+		object-position: center;
+		filter: blur(8px) saturate(80%);
+	}
+
+	@media (max-width: 900px) {
+		#background {
+			width: 106vw;
+			height: 106svh;
+		}
+	}
+
 	.footer-logo-wrap {
 		display: flex;
 		justify-content: center;
