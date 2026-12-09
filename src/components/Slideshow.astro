@@ -100,6 +100,7 @@ const {
 			setHeight();
 			requestAnimationFrame(() => {
 				heightTransition = prefersReducedMotion ? 'none' : 'height 400ms ease';
+				if (!track) return;
 				track.style.transition = heightTransition;
 			});
 

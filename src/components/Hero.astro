@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import acgclogo from '../assets/acgc-logo.png';
+import bannertest from '../assets/bannertest.jpg';
+
+const [infoEntry] = await getCollection('info');
+const info = infoEntry?.data;
+---
+
+<section class="hero">
+	<Image
+		class="hero__banner anim-fade-in unselectable"
+		src={bannertest}
+		alt=""
+		widths={[640, 960, 1440, 2048]}
+		sizes="100vw"
+		format="webp"
+		quality={80}
+		loading="eager"
+		fetchpriority="high"
+		draggable="false"
+	/>
+	<div class="hero__content">
+		<img
+			class="hero__logo anim-logo-in unselectable"
+			src={acgclogo.src}
+			alt="Ateneo College Glee Club logo"
+			draggable="false"
+		/>
+		<div class="hero__text">
+			<h1 class="hero__name anim-rise-in" style="--delay: 0.3s">Ateneo de Manila College Glee Club</h1>
+			<p class="hero__desc anim-rise-in" style="--delay: 0.45s">
+				{info.description}
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		--banner-height: 360px;
+		--banner-overlap: 200px;
+		position: relative;
+		isolation: isolate;
+		padding: calc(var(--banner-height) - var(--banner-overlap)) 1.5rem 0;
+		margin-bottom: -4rem;
+	}
+
+	.hero__banner {
+		position: absolute;
+		inset: 0 0 auto;
+		width: 100%;
+		height: var(--banner-height);
+		object-fit: cover;
+		object-position: center 64%;
+		mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+		filter: grayscale(80%) sepia(35%) hue-rotate(180deg) saturate(140%);
+	}
+
+	.hero__content {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: 1.5rem;
+	}
+
+	.hero__logo {
+		position: relative;
+		top: -24px;
+		max-width: min(320px, 100%);
+		object-fit: contain;
+		display: block;
+	}
+
+	.hero__name {
+		text-align: center;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 50px;
+		color: white;
+		font-weight: 600;
+		line-height: 1.05;
+		margin-bottom: -10px;
+		text-wrap: balance;
+	}
+
+	.hero__desc {
+		text-align: center;
+		font-size: larger;
+		color: white;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+	}
+
+	@media (max-width: 900px) {
+		.hero {
+			--banner-height: 260px;
+			--banner-overlap: 240px;
+			padding: calc(var(--banner-height) - var(--banner-overlap)) 1.25rem 0;
+			margin-bottom: 0	rem;
+		}
+
+		.hero__banner {
+			object-position: 100% 50%;
+		}
+
+		.hero__content {
+			flex-direction: column;
+			gap: 0.15rem;
+		}
+
+		.hero__text {
+			width: 100%;
+		}
+
+		.hero__logo {
+			top: 0;
+			width: 100%;
+			max-width: 200px;
+			height: auto;
+			flex-shrink: 0;
+		}
+
+		.hero__name {
+			margin-top: -12px;
+			font-size: clamp(1.9rem, 10vw, 2.6rem);
+			line-height: 1.08;
+			margin-bottom: 0.35rem;
+		}
+
+		.hero__desc {
+			max-width: 36ch;
+			margin-inline: auto;
+			margin-top: 0;
+			font-size: 1rem;
+			line-height: 1.4;
+		}
+	}
+</style>
