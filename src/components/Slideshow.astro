@@ -80,6 +80,7 @@ const {
 				list.style.height = '';
 			}
 
+			let heightTransition = 'none';
 			const setHeight = () => {
 				const active =
 					el.querySelector<HTMLElement>(
@@ -90,18 +91,20 @@ const {
 					);
 				if (!active || !track) return;
 
-				const prevHeight = track.style.height;
-				track.style.height = '';
+				track.style.transition = heightTransition;
 				const height = `${active.getBoundingClientRect().height}px`;
-				track.style.height = height;
-
-				if (prevHeight === height) return;
+				if (track.style.height !== height) track.style.height = height;
 			};
 
-			splide.on('mounted resized moved', setHeight);
+			// Size the track once without animating, then animate later changes.
 			setHeight();
+			requestAnimationFrame(() => {
+				heightTransition = prefersReducedMotion ? 'none' : 'height 400ms ease';
+				track.style.transition = heightTransition;
+			});
+
+			splide.on('mounted resized moved', setHeight);
 			// Re-measure after images/fonts settle.
-			requestAnimationFrame(setHeight);
 			window.addEventListener('load', setHeight, { once: true });
 		}
 	});
