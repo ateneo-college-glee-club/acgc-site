@@ -33,6 +33,7 @@
 
   <section class="announcements anim-rise-in" style="--delay: 0.5s" aria-label="Announcements">
     <div class="announcements__inner">
+      <h2 class="announcements__title"><span>What's New</span></h2>
       {
         slides.length === 0 ? (
           <p class="announcements__empty">No announcements at the moment.</p>
@@ -99,6 +100,27 @@
       width: min(1180px, 100%);
       margin-inline: auto;
       padding-inline: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .announcements__title {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 1.75rem);
+      margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #d5e7eb;
+      white-space: nowrap;
+    }
+
+    .announcements__title::before,
+    .announcements__title::after {
+      content: '';
+      flex: 1 1 0;
+      height: 0.5px;
+      background: #d5e7eb;
     }
 
     .announcements__empty {
