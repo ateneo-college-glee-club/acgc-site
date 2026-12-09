@@ -1,14 +1,18 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
-import TitleDesc from "../../components/TitleDesc.astro";
+import PageTitleDesc from "../../components/PageTitleDesc.astro";
 ---
 
 <MainLayout>
+	<PageTitleDesc
+		title="Performances"
+		description="Upcoming concerts, past performances, and other ACGC appearances will be listed here."
+	/>
 	<main class="page">
-		<TitleDesc
-			title="Performances"
-			description="Upcoming concerts, past performances, and other ACGC appearances will be listed here."
-		/>
+		<p class="placeholder">
+			Performance listings coming soon — upcoming concerts and past appearances
+			will go here.
+		</p>
 	</main>
 </MainLayout>
 
@@ -16,12 +20,15 @@ import TitleDesc from "../../components/TitleDesc.astro";
 	.page {
 		width: min(1100px, calc(100% - 2.5rem));
 		margin-inline: auto;
-		padding: 3rem 1rem 4rem;
+		padding: 1.5rem 1rem 4rem;
 	}
 
-	@media (max-width: 900px) {
-		.page {
-			padding-top: 2.5rem;
-		}
+	.placeholder {
+		margin: 0;
+		max-width: 62ch;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.15rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
 	}
 </style>

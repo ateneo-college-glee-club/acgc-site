@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Calligraphy font for page titles (PageTitleDesc).
+ * Currently loaded from Google Fonts in MainLayout.astro.
+ * To use your own font: drop the .woff2/.ttf into src/assets/fonts/,
+ * add an @font-face for it here, then change --font-calligraphy below.
+ */
+:root {
+	--font-calligraphy: 'Great Vibes', cursive;
+}
+
 /* Entrance animations */
 @keyframes fade-in {
 	from {
