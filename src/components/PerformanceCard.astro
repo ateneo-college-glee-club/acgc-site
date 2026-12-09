@@ -1,0 +1,251 @@
+---
+import { Icon } from 'astro-icon/components';
+import ImageSlideshow from './ImageSlideshow.astro';
+
+interface Props {
+	/** Performance name, e.g. "Misa de Pascua". */
+	name: string;
+	/** Performance type from the CMS ("Major Work" | "Event"). */
+	type: 'Major Work' | 'Event';
+	/** Date of the performance. */
+	date: Date;
+	/** Short description of the performance. */
+	description?: string;
+	/** Name of the conductor for this performance. */
+	conductorName?: string;
+	/** Gallery images, shown in an ImageSlideshow. */
+	images?: ImageMetadata[];
+	/** Optional video link (CMS "Video link" field). */
+	videoLink?: string;
+	/** Auto-advance the slideshow. Off by default so a list of cards stays calm. */
+	autoplay?: boolean;
+}
+
+const {
+	name,
+	type,
+	date,
+	description,
+	conductorName,
+	images = [],
+	videoLink,
+	autoplay = false,
+} = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('en-PH', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(date);
+
+// CMS dates are stored date-only (YYYY-MM-DD); keep the ISO date for <time>.
+const isoDate = date.toISOString().slice(0, 10);
+---
+
+<article class="performance-card">
+	<div class="performance-card__media">
+		{
+			images.length > 0 ? (
+				<ImageSlideshow images={images} autoplay={autoplay} loop />
+			) : (
+				<div class="performance-card__placeholder" aria-hidden="true">
+					<Icon name="lucide:music" class="performance-card__placeholder-icon" />
+				</div>
+			)
+		}
+	</div>
+
+	<div class="performance-card__details">
+		<div class="performance-card__meta">
+			<span class="performance-card__type">{type}</span>
+			<time class="performance-card__date" datetime={isoDate}>
+				<Icon name="lucide:calendar" class="performance-card__meta-icon" />
+				{formattedDate}
+			</time>
+		</div>
+
+		<h2 class="performance-card__name">{name}</h2>
+
+		{description && <p class="performance-card__description">{description}</p>}
+
+		{
+			conductorName && (
+				<p class="performance-card__conductor">
+					<span class="performance-card__conductor-label">Conductor</span>
+					<span class="performance-card__conductor-name">{conductorName}</span>
+				</p>
+			)
+		}
+
+		{
+			videoLink && (
+				<a
+					class="performance-card__video"
+					href={videoLink}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<Icon name="lucide:play" class="performance-card__video-icon" />
+					Watch performance
+				</a>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.performance-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		gap: clamp(1.25rem, 3vw, 2.5rem);
+		align-items: center;
+		box-sizing: border-box;
+		width: 100%;
+		padding: clamp(1.25rem, 3vw, 2rem);
+		border: 1px solid rgba(213, 231, 235, 0.18);
+		border-radius: 16px;
+		background: rgba(0, 0, 0, 0.22);
+	}
+
+	.performance-card__media {
+		min-width: 0;
+	}
+
+	.performance-card__placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.06);
+		color: rgba(213, 231, 235, 0.6);
+	}
+
+	.performance-card__placeholder-icon {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	.performance-card__details {
+		min-width: 0;
+	}
+
+	.performance-card__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+		margin-bottom: 0.85rem;
+	}
+
+	.performance-card__type {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #9ed8f2;
+	}
+
+	.performance-card__date {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: #d5e7eb;
+	}
+
+	.performance-card__meta-icon {
+		width: 1rem;
+		height: 1rem;
+		flex: none;
+	}
+
+	.performance-card__name {
+		margin: 0 0 0.6rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.5rem, 2.6vw, 2rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: #fff;
+		overflow-wrap: break-word;
+	}
+
+	.performance-card__description {
+		margin: 0 0 1.1rem;
+		max-width: 62ch;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.performance-card__conductor {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		margin: 0;
+	}
+
+	.performance-card__conductor-label {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgba(213, 231, 235, 0.75);
+	}
+
+	.performance-card__conductor-name {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.25rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: #fff;
+	}
+
+	.performance-card__video {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-top: 1.25rem;
+		padding: 0.45rem 1rem;
+		border: 1px solid rgba(158, 216, 242, 0.55);
+		border-radius: 999px;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1rem;
+		font-weight: 700;
+		color: #9ed8f2;
+		text-decoration: none;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.performance-card__video:hover,
+	.performance-card__video:focus-visible {
+		background: #9ed8f2;
+		color: #0d1b26;
+	}
+
+	.performance-card__video-icon {
+		width: 1rem;
+		height: 1rem;
+		flex: none;
+	}
+
+	@media (max-width: 760px) {
+		.performance-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.performance-card__description {
+			font-size: 1rem;
+		}
+	}
+</style>

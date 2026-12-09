@@ -1,6 +1,40 @@
 ---
+import { getCollection } from "astro:content";
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageTitleDesc from "../../components/PageTitleDesc.astro";
+import PerformanceCard from "../../components/PerformanceCard.astro";
+
+const performanceEntries = await getCollection("performances");
+
+// Same asset lookup as Announcement.astro / history page: frontmatter stores
+// a path (e.g. "src/assets/images/…"), resolved here by filename.
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/**/*.{jpg,jpeg,png,webp}",
+	{ eager: true },
+);
+
+const imageByFile = new Map<string, ImageMetadata>();
+for (const [path, mod] of Object.entries(imageModules)) {
+	const file = path.split("/").pop();
+	if (file && !imageByFile.has(file)) imageByFile.set(file, mod.default);
+}
+
+// CMS image lists may be plain paths or { image: path } objects.
+type ImageEntry = string | { image: string };
+
+function resolveImages(paths: ImageEntry[] | undefined) {
+	return (paths ?? [])
+		.map((path) => {
+			const raw = typeof path === "string" ? path : path.image;
+			return imageByFile.get(raw.split("/").pop() ?? raw);
+		})
+		.filter((image): image is ImageMetadata => Boolean(image));
+}
+
+// Newest performance first.
+const performances = [...performanceEntries].sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
 ---
 
 <MainLayout>
@@ -9,10 +43,33 @@ import PageTitleDesc from "../../components/PageTitleDesc.astro";
 		description="Read about the different performances and concerts the ACGC has done over the years."
 	/>
 	<main class="page">
-		<p class="placeholder">
-			Performance listings coming soon — upcoming concerts and past appearances
-			will go here.
-		</p>
+		{
+			performances.length > 0 ? (
+				<section class="performances" aria-label="Past performances">
+					{performances.map((performance, index) => (
+						<div
+							class="anim-rise-in"
+							style={`--delay: ${Math.min(index * 0.15, 0.45)}s`}
+						>
+							<PerformanceCard
+								name={performance.data.name}
+								type={performance.data.type}
+								date={performance.data.date}
+								description={performance.data.description}
+								conductorName={performance.data["conductor-name"]}
+								images={resolveImages(performance.data.images)}
+								videoLink={performance.data["video-link"]}
+							/>
+						</div>
+					))}
+				</section>
+			) : (
+				<p class="placeholder">
+					Performance listings coming soon — upcoming concerts and past
+					appearances will go here.
+				</p>
+			)
+		}
 	</main>
 </MainLayout>
 
@@ -21,6 +78,12 @@ import PageTitleDesc from "../../components/PageTitleDesc.astro";
 		width: min(1100px, calc(100% - 2.5rem));
 		margin-inline: auto;
 		padding: 1.5rem 1rem 4rem;
+	}
+
+	.performances {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(1.5rem, 3vw, 2.5rem);
 	}
 
 	.placeholder {
