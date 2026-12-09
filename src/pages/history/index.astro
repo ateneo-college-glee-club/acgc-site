@@ -1,6 +1,31 @@
 ---
+import { getCollection } from "astro:content";
 import MainLayout from "../../layouts/MainLayout.astro";
 import PageTitleDesc from "../../components/PageTitleDesc.astro";
+import ConductorCard from "../../components/ConductorCard.astro";
+
+const history = await getCollection("history");
+
+// Same asset lookup as Announcement.astro: frontmatter stores a path
+// (e.g. "src/assets/images/…"), resolved here by filename.
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/**/*.{jpg,jpeg,png,webp}",
+	{ eager: true },
+);
+
+const imageByFile = new Map<string, ImageMetadata>();
+for (const [path, mod] of Object.entries(imageModules)) {
+	const file = path.split("/").pop();
+	if (file && !imageByFile.has(file)) imageByFile.set(file, mod.default);
+}
+
+const startYear = (years: string) =>
+	Number.parseInt(years.match(/\d{4}/)?.[0] ?? "", 10) || 0;
+
+// Oldest tenure first; entries without a parseable year keep file order.
+const conductors = [...history].sort(
+	(a, b) => startYear(a.data["years-of-act"]) - startYear(b.data["years-of-act"]),
+);
 ---
 
 <MainLayout>
@@ -10,10 +35,31 @@ import PageTitleDesc from "../../components/PageTitleDesc.astro";
 		Beneath tells the story of 105 years of musical excellence."
 	/>
 	<main class="page">
-		<p class="placeholder">
-			History content coming soon — founding story, milestones, conductors, and
-			105 years of musical excellence will go here.
-		</p>
+		{
+			conductors.length > 0 ? (
+				<section class="conductors anim-rise-in" style="--delay: 0.5s" aria-label="Conductors">
+					<h2 class="conductors__title"><span>Our Conductors</span></h2>
+					<div class="conductors__list">
+						{conductors.map((conductor) => (
+							<ConductorCard
+								image={
+									imageByFile.get(
+										conductor.data["conductor-image"].split("/").pop() ?? "",
+									)
+								}
+								name={conductor.data["conductor-name"]}
+								years={conductor.data["years-of-act"]}
+							/>
+						))}
+					</div>
+				</section>
+			) : (
+				<p class="placeholder">
+					History content coming soon — founding story, milestones, conductors, and
+					105 years of musical excellence will go here.
+				</p>
+			)
+		}
 	</main>
 </MainLayout>
 
@@ -31,5 +77,49 @@ import PageTitleDesc from "../../components/PageTitleDesc.astro";
 		font-size: 1.15rem;
 		line-height: 1.6;
 		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.conductors__title {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 1.75rem);
+		margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.6rem, 3vw, 2.25rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: #d5e7eb;
+		white-space: nowrap;
+	}
+
+	.conductors__title::before,
+	.conductors__title::after {
+		content: '';
+		flex: 1 1 0;
+		height: 0.5px;
+		background: #d5e7eb;
+	}
+
+	/*
+	 * Gallery grid: cards fill left to right, then wrap to the next row.
+	 * Card width scales with the viewport on desktop (152px up to 240px)
+	 * and tracks are centered as a group, so a partial last row stays
+	 * centered instead of hugging the left edge. Height follows from the
+	 * portrait's 4/5 aspect ratio.
+	 */
+	.conductors__list {
+		display: grid;
+		grid-template-columns: repeat(
+			auto-fit,
+			minmax(min(clamp(9.5rem, 24vw, 15rem), 100%), clamp(9.5rem, 24vw, 15rem))
+		);
+		justify-content: center;
+		gap: clamp(1rem, 2.5vw, 1.5rem);
+	}
+
+	@media (max-width: 520px) {
+		.conductors__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 </style>

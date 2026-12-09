@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+	/** Conductor's portrait. Omit to show an initials placeholder. */
+	image?: ImageMetadata;
+	name: string;
+	/** Years of activity, e.g. "2015–2020". */
+	years: string;
+}
+
+const { image, name, years } = Astro.props;
+
+const initials = name
+	.replace(/[^\p{L}\s]/gu, '')
+	.trim()
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((word) => word[0]?.toUpperCase())
+	.join('');
+---
+
+<article class="conductor-card">
+	{
+		image ? (
+			<Image
+				class="conductor-card__image"
+				src={image}
+				alt={`Portrait of ${name}`}
+				widths={[160, 240, 320, 400, 480]}
+				sizes={
+					'(max-width: 520px) 42vw, (max-width: 1000px) 24vw, 240px'
+				}
+				format="webp"
+				quality={78}
+				loading="lazy"
+			/>
+		) : (
+			<div class="conductor-card__placeholder" aria-hidden="true">
+				{initials}
+			</div>
+		)
+	}
+	<div class="conductor-card__details">
+		<h3 class="conductor-card__name">{name}</h3>
+		<p class="conductor-card__years">{years}</p>
+	</div>
+</article>
+
+<style>
+	.conductor-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 0;
+		text-align: center;
+	}
+
+	.conductor-card__image,
+	.conductor-card__placeholder {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border-radius: 4px;
+	}
+
+	.conductor-card__image {
+		display: block;
+		height: auto;
+		object-fit: cover;
+	}
+
+	.conductor-card__placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(255, 255, 255, 0.06);
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.5rem, 4vw, 2rem);
+		font-weight: 700;
+		color: #d5e7eb;
+	}
+
+	.conductor-card__details {
+		min-width: 0;
+	}
+
+	.conductor-card__name {
+		margin: 0 0 0.25rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1rem, 1.6vw, 1.25rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: #fff;
+		overflow-wrap: break-word;
+	}
+
+	.conductor-card__years {
+		margin: 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(0.85rem, 1.3vw, 1rem);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: #d5e7eb;
+	}
+</style>
