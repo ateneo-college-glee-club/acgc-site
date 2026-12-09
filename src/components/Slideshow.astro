@@ -32,7 +32,7 @@ const {
 		speed: 1200,
 		type: loop ? 'loop' : 'slide',
 		arrows: false,
-		pagination: true,
+		pagination: count > 1,
 		autoplay: autoplay,
 		interval: 5000,
 		pauseOnHover: true,
@@ -67,7 +67,43 @@ const {
 
 		if (prefersReducedMotion) config.autoplay = false;
 
-		new Splide(el, config).mount();
+		const splide = new Splide(el, config).mount();
+
+		if (config.autoHeight) {
+			const track = el.querySelector<HTMLElement>(':scope > .splide__track');
+			const list = el.querySelector<HTMLElement>(':scope > .splide__track > .splide__list');
+
+			// Let each slide keep its natural height instead of stretching to
+			// the tallest one, then size the track to the active slide.
+			if (list) {
+				list.style.alignItems = 'flex-start';
+				list.style.height = '';
+			}
+
+			const setHeight = () => {
+				const active =
+					el.querySelector<HTMLElement>(
+						':scope > .splide__track > .splide__list > .splide__slide.is-active.is-visible'
+					) ??
+					el.querySelector<HTMLElement>(
+						':scope > .splide__track > .splide__list > .splide__slide.is-active:not(.splide__slide--clone)'
+					);
+				if (!active || !track) return;
+
+				const prevHeight = track.style.height;
+				track.style.height = '';
+				const height = `${active.getBoundingClientRect().height}px`;
+				track.style.height = height;
+
+				if (prevHeight === height) return;
+			};
+
+			splide.on('mounted resized moved', setHeight);
+			setHeight();
+			// Re-measure after images/fonts settle.
+			requestAnimationFrame(setHeight);
+			window.addEventListener('load', setHeight, { once: true });
+		}
 	});
 </script>
 
@@ -150,12 +186,32 @@ const {
 	}
 
 	.slideshow :global(.splide__pagination) {
-		display: flex;
 		align-items: center;
 		gap: 0.65rem;
+		margin: 0;
+		padding: 0;
+	}
+
+	.slideshow--bar :global(.splide__pagination) {
+		margin-top: clamp(1.25rem, 3vw, 1.75rem);
 	}
 
 	.slideshow :global(.splide__pagination li) {
 		margin: 0;
+	}
+
+	@media (max-width: 900px) {
+		.slideshow :global(.splide__pagination) {
+			gap: 0.75rem;
+		}
+
+		.slideshow :global(.splide__pagination__page) {
+			width: 12px;
+			height: 12px;
+		}
+
+		.slideshow--bar :global(.splide__pagination) {
+			margin-top: 1.5rem;
+		}
 	}
 </style>

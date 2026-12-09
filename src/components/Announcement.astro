@@ -44,6 +44,7 @@
             label="announcement"
             options={{
               noDrag: '.announcement__gallery, .announcement__gallery *',
+              autoHeight: true,
             }}
           >
             {slides.map((slide, index) => (
@@ -92,7 +93,7 @@
         rgba(0, 0, 0, 0) 100%
       );
     }
-
+    
     .announcements__inner {
       box-sizing: border-box;
       width: min(1180px, 100%);
@@ -117,12 +118,18 @@
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: clamp(1.5rem, 4vw, 3rem);
       align-items: center;
+      align-content: start;
       width: 100%;
       min-width: 0;
     }
 
     .announcement--no-images {
       grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+
+    :global(.announcement--no-images .body) {
+      max-width: none;
     }
 
     .announcement__gallery {
@@ -138,6 +145,9 @@
     }
 
     @media (max-width: 900px) {
+      .announcements {
+        margin-top: -2rem;
+      }
       .announcement {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
