@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import '../styles/global.css';
+import Footer2Block from "@/components/footer-2.astro"
+import acgcLogo from '../assets/acgc-logo.png';
 ---
 
 <!doctype html>
@@ -20,16 +23,80 @@ import '../styles/global.css';
 	</head>
 	<body>
 		<slot />
+
+		<div class="footer-logo-wrap" aria-hidden="false">
+			<Image
+				class="footer-logo unselectable"
+				src={acgcLogo}
+				alt="Ateneo College Glee Club logo"
+				width={200}
+				format="webp"
+				quality={80}
+				loading="lazy"
+				draggable="false"
+			/>
+		</div>
+
+		<Footer2Block
+			brandName="Ateneo College Glee Club"
+			brandHref="/"
+			description="The oldest university choir in the Philippines, celebrating 105 years of Musical Excellence."
+			links={[
+			]}
+			socials={[
+				{
+					label: "Instagram",
+					href: "https://www.instagram.com/ateneocollegegleeclub/",
+					icon: "instagram",
+				},
+				{
+					label: "Facebook",
+					href: "https://www.facebook.com/ateneocollegegleeclub",
+					icon: "facebook",
+				},
+				{
+					label: "TikTok",
+					href: "https://www.tiktok.com/@ateneocollegegleeclub",
+					icon: "tiktok",
+				},
+				{
+					label: "Email",
+					href: "mailto:acgc.college.org@student.ateneo.edu",
+					icon: "mail",
+				},
+			]}
+			copyright="© Ateneo College Glee Club"
+			navigationLabel="Footer navigation"
+		/>
 	</body>
 </html>
 
 <style>
+	.footer-logo-wrap {
+		display: flex;
+		justify-content: center;
+		padding: 1.5rem 1rem 0;
+		position: relative;
+		z-index: 1;
+	}
+
+	.footer-logo {
+		width: min(180px, 48vw);
+		height: 150px;
+		position: relative;
+		transform: translateY(60px);
+		display: block;
+		object-fit: contain;
+		mix-blend-mode: screen;
+		filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+	}
+
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
 		overflow-x: clip;
-		font-family: 'Inter', system-ui, sans-serif;
+		font-family: 'Cormorant Garamond', Georgia, serif;
 	}
 </style>

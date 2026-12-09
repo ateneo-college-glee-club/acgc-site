@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "astro/types"
 import { cn } from "@/lib/utils"
 import { Icon } from "@/components/ui/icon"
 import { Logo, LogoText } from "@/components/ui/logo"
-import { Section, SectionContainer } from "@/components/ui/section"
+import { SectionContainer } from "@/components/ui/section"
 import { Separator } from "@/components/ui/separator"
 
 type Props = HTMLAttributes<"footer"> & {
@@ -37,13 +37,18 @@ const {
 } = Astro.props
 ---
 
-<footer class={cn("", className)} {...props}>
-  <Section class="py-12 lg:py-16">
-    <SectionContainer class="flex flex-col items-center gap-8 text-center">
+<footer
+  class={cn(
+    "relative overflow-hidden bg-[linear-gradient(to_bottom,transparent_0%,rgba(30,58,95,0.55)_14%,#1e3a5f_30%,#0f1f38_58%,#000000_100%)] font-sans text-white",
+    className
+  )}
+  {...props}
+>
+  <SectionContainer class="flex flex-col items-center gap-8 py-12 text-center lg:py-16 relative">
       <Logo href={brandHref}>
-        <LogoText>{brandName}</LogoText>
+        <LogoText class="font-heading text-2xl font-semibold text-white sm:text-3xl">{brandName}</LogoText>
       </Logo>
-      <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
+      <p class="max-w-sm text-lg leading-relaxed text-slate-300">
         {description}
       </p>
       <nav
@@ -53,27 +58,28 @@ const {
         {links.map((link) => (
           <a
             href={link.href}
-            class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            class="text-sm text-slate-300 transition-colors hover:text-white"
           >
             {link.label}
           </a>
         ))}
       </nav>
       {socials.length > 0 && (
-        <div class="flex items-center justify-center gap-3">
+        <div class="flex items-center justify-center gap-4">
           {socials.map((social) => (
             <a
               href={social.href}
-              class="text-muted-foreground transition-colors hover:text-foreground"
+              class="text-white transition-colors hover:text-slate-300"
               aria-label={social.label}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Icon name={social.icon} href={social.href} class="size-4" />
+              <Icon name={social.icon} href={social.href} class="size-5" />
             </a>
           ))}
         </div>
       )}
-      <Separator />
-      <p class="text-sm text-muted-foreground">{copyright}</p>
-    </SectionContainer>
-  </Section>
+      <Separator class="bg-white/20" />
+      <p class="text-sm text-slate-400">{copyright}</p>
+  </SectionContainer>
 </footer>

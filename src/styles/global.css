@@ -70,7 +70,9 @@
 }
 
 :root {
-	--background: oklch(1 0 0);
+	--font-sans: 'Cormorant Garamond', Georgia, serif;;
+	--font-heading: 'Cormorant Garamond', Georgia, serif;
+	--background: #0e2a47;
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.145 0 0);
@@ -113,7 +115,7 @@
 }
 
 .dark {
-	--background: oklch(0.145 0 0);
+	--background: #0e2a47;
 	--foreground: oklch(0.985 0 0);
 	--card: oklch(0.205 0 0);
 	--card-foreground: oklch(0.985 0 0);
