@@ -42,6 +42,7 @@ const conductors = [...history].sort(
 					<div class="conductors__list">
 						{conductors.map((conductor) => (
 							<ConductorCard
+								id={conductor.id}
 								image={
 									imageByFile.get(
 										conductor.data["conductor-image"].split("/").pop() ?? "",
@@ -49,6 +50,7 @@ const conductors = [...history].sort(
 								}
 								name={conductor.data["conductor-name"]}
 								years={conductor.data["years-of-act"]}
+								notableWorks={conductor.data["notable-works"]}
 							/>
 						))}
 					</div>

@@ -1,15 +1,22 @@
----
+﻿---
 import { Image } from 'astro:assets';
+import NotableWorksModal, { type NotableWork } from './NotableWorksModal.astro';
 
 interface Props {
+	/** Unique id, used to target this conductor's modal. */
+	id: string;
 	/** Conductor's portrait. Omit to show an initials placeholder. */
 	image?: ImageMetadata;
 	name: string;
 	/** Years of activity, e.g. "2015–2020". */
 	years: string;
+	/** Highlights shown in the modal. The card is clickable only when set. */
+	notableWorks?: NotableWork[];
 }
 
-const { image, name, years } = Astro.props;
+const { id, image, name, years, notableWorks } = Astro.props;
+const modalId = `conductor-${id}-modal`;
+const hasNotableWorks = !!notableWorks?.length;
 
 const initials = name
 	.replace(/[^\p{L}\s]/gu, '')
@@ -21,7 +28,7 @@ const initials = name
 	.join('');
 ---
 
-<article class="conductor-card">
+<article class:list={['conductor-card', hasNotableWorks && 'conductor-card--clickable']}>
 	{
 		image ? (
 			<Image
@@ -45,11 +52,34 @@ const initials = name
 	<div class="conductor-card__details">
 		<h3 class="conductor-card__name">{name}</h3>
 		<p class="conductor-card__years">{years}</p>
+		{
+			hasNotableWorks && (
+				<button
+					type="button"
+					class="conductor-card__trigger"
+					data-modal-open={modalId}
+					aria-haspopup="dialog"
+					aria-label={`View notable works of ${name}`}
+				/>
+			)
+		}
 	</div>
+
+	{
+		hasNotableWorks && (
+			<NotableWorksModal
+				id={modalId}
+				name={name}
+				years={years}
+				notableWorks={notableWorks}
+			/>
+		)
+	}
 </article>
 
 <style>
 	.conductor-card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
@@ -105,4 +135,41 @@ const initials = name
 		letter-spacing: 0.08em;
 		color: #d5e7eb;
 	}
+
+	/*
+	 * Invisible stretched trigger: covers the whole card (image, name,
+	 * years) so the entire card opens the modal, while staying a real
+	 * focusable button for keyboard users.
+	 */
+	.conductor-card__trigger {
+		position: absolute;
+		inset: 0;
+		padding: 0;
+		border: none;
+		border-radius: 4px;
+		background: transparent;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.conductor-card__trigger:focus-visible {
+		outline: 2px solid #d5e7eb;
+		outline-offset: 3px;
+	}
+
+	.conductor-card__image {
+		transition: opacity 0.2s ease;
+	}
+
+	.conductor-card--clickable:hover .conductor-card__image,
+	.conductor-card--clickable:hover .conductor-card__placeholder {
+		opacity: 0.88;
+	}
+
+	.conductor-card--clickable:hover .conductor-card__name {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		text-decoration-color: rgba(213, 231, 235, 0.7);
+	}
+
 </style>

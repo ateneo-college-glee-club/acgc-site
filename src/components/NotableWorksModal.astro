@@ -1,0 +1,254 @@
+---
+export interface NotableWork {
+	event: string;
+	achievement?: string;
+	year: number;
+}
+
+interface Props {
+	/** Unique dialog id; triggers reference it via `data-modal-open`. */
+	id: string;
+	/** Conductor's name, shown as the modal title. */
+	name: string;
+	/** Years of activity, e.g. "2015–2020". */
+	years: string;
+	notableWorks: NotableWork[];
+}
+
+const { id, name, years, notableWorks } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog class="modal" id={id} aria-labelledby={titleId}>
+	<div class="modal__header">
+		<div class="modal__heading">
+			<h3 class="modal__title" id={titleId}>{name}</h3>
+			<p class="modal__subtitle">{years}</p>
+		</div>
+		<button
+			type="button"
+			class="modal__close"
+			data-modal-close
+			aria-label="Close dialog"
+		>
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+	<div class="modal__body">
+		<ul class="modal__works">
+			{
+				notableWorks.map((work) => (
+					<li class="modal__work">
+						<time class="modal__work-year">{work.year}</time>
+						<div class="modal__work-main">
+							<span class="modal__work-event">{work.event}</span>
+							{work.achievement && (
+								<span class="modal__work-achievement">
+									{work.achievement}
+								</span>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</dialog>
+
+<!--
+	One delegated listener for every modal on the page (open / close /
+	backdrop click). Escape works natively on <dialog>. Astro includes
+	this script once per page no matter how many modals are rendered,
+	and the flag below guards against double-binding regardless.
+-->
+<script>
+	// @ts-ignore - page-wide guard flag
+	if (!window.__modalDelegated) {
+		// @ts-ignore - page-wide guard flag
+		window.__modalDelegated = true;
+
+		document.addEventListener('click', (event) => {
+			const target = event.target as HTMLElement | null;
+			if (!target?.closest) return;
+
+			// Clicks originating inside a dialog belong to the dialog only
+			// (the conductor trigger/card also carries data-modal-open).
+			const dialogEl = target.closest<HTMLDialogElement>('dialog.modal');
+			if (dialogEl) {
+				if (target.closest('[data-modal-close]')) {
+					dialogEl.close();
+					return;
+				}
+				if (target === dialogEl) {
+					const rect = dialogEl.getBoundingClientRect();
+					const outside =
+						event.clientX < rect.left ||
+						event.clientX > rect.right ||
+						event.clientY < rect.top ||
+						event.clientY > rect.bottom;
+					if (outside) dialogEl.close();
+				}
+				return;
+			}
+
+			// Whole card is the trigger: fall back to the stretched
+			// button inside any clickable card that was clicked.
+			const card = target.closest('.conductor-card--clickable');
+			const opener =
+				target.closest<HTMLElement>('[data-modal-open]') ??
+				(card?.querySelector<HTMLElement>('[data-modal-open]') ?? null);
+			if (opener) {
+				const dialog = document.getElementById(
+					opener.dataset.modalOpen ?? '',
+				) as HTMLDialogElement | null;
+				if (dialog && !dialog.open) dialog.showModal();
+			}
+		});
+	}
+</script>
+
+<style>
+	.modal {
+		/* Dark panel matching the site palette — deliberately borderless. */
+		/* Fixed + inset + auto margins keep it centered on screen. */
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		height: fit-content;
+		border: none;
+		outline: none;
+		padding: clamp(1.5rem, 4vw, 2rem);
+		width: min(32rem, calc(100vw - 2rem));
+		max-width: 32rem;
+		max-height: min(85dvh, 42rem);
+		overflow-y: auto;
+		border-radius: 12px;
+		background: linear-gradient(160deg, #12365a, #0a1f36);
+		color: #fff;
+		box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+	}
+
+	.modal::backdrop {
+		background: rgba(3, 12, 24, 0.72);
+		backdrop-filter: blur(4px);
+	}
+
+	.modal[open] {
+		animation: modal-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	@keyframes modal-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px) scale(0.98);
+		}
+	}
+
+	.modal__header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.modal__heading {
+		text-align: left;
+	}
+
+	.modal__title {
+		margin: 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.4rem, 3vw, 1.75rem);
+		font-weight: 700;
+		line-height: 1.15;
+		color: #fff;
+	}
+
+	.modal__subtitle {
+		margin: 0.3rem 0 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: #d5e7eb;
+	}
+
+	.modal__close {
+		flex: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.25rem 0.5rem;
+		border: none;
+		border-radius: 0;
+		background: transparent;
+		color: #d5e7eb;
+		font-size: 1.75rem;
+		line-height: 1;
+		cursor: pointer;
+		transition: color 0.2s ease;
+	}
+
+	.modal__close:hover {
+		color: #fff;
+	}	
+
+	.modal__close:focus-visible {
+		outline: 2px solid #d5e7eb;
+		outline-offset: 2px;
+	}
+
+	.modal__body {
+		min-width: 0;
+	}
+
+	/* Notable works: year left-aligned in its own column, no dividers. */
+	.modal__works {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		text-align: left;
+	}
+
+	.modal__work {
+		display: flex;
+		align-items: baseline;
+		gap: 1.25rem;
+		padding: 0.85rem 0;
+	}
+
+	.modal__work-year {
+		flex: none;
+		min-width: 3.25rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		color: #d5e7eb;
+		text-align: left;
+	}
+
+	.modal__work-main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		min-width: 0;
+	}
+
+	.modal__work-event {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.15rem;
+		font-weight: 700;
+		line-height: 1.25;
+		color: #fff;
+	}
+
+	.modal__work-achievement {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: #d5e7eb;
+	}
+</style>
