@@ -35,6 +35,7 @@ Each collection maps to a folder of Markdown files. The filename (without `.md`)
 | `mission` | string | yes | `string` | Organization mission. |
 | `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
 | `conductor-name` | string | yes | `string` | Name of the current conductor. |
+| `conductor-description` | text | no | `string` (optional) | Longer bio of the current conductor, shown in the home page spotlight. |
 | `packages` | file | no | `string` (optional) | Link/path to a downloadable file. |
 | `instagram` | string | no | `string` (optional) | Instagram profile URL. |
 | `facebook` | string | no | `string` (optional) | Facebook page URL. |
@@ -55,6 +56,9 @@ mission: |
   Mission mission mission
 conductor-image: src/assets/images/ui.png
 conductor-name: Ms. Phoebe Bitoon-Fajardo
+conductor-description: >
+  Ms. Phoebe Bitoon-Fajardo is the current conductor of the Ateneo College
+  Glee Club, leading the choir through its 106th season of musical excellence.
 packages: /uploads/sample-packages.pdf
 instagram: https://www.instagram.com/yourpage
 facebook: https://www.facebook.com/yourpage
@@ -73,6 +77,7 @@ email: name@example.com
 | `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
 | `conductor-name` | string | yes | `string` | Name of the conductor for this period. |
 | `years-of-act` | string | yes | `string` | Years of activity (for example, `2010–2015`). |
+| `description` | text | no | `string` (optional) | Short blurb shown in this conductor's modal on the history page. |
 | `notable-works` | list (object) | no | `array<object>` | Optional list of achievements. |
 | `notable-works[].event` | string | yes | `string` | Event or competition. |
 | `notable-works[].achievement` | string | no | `string` (optional) | Award or achievement. |
@@ -87,6 +92,7 @@ Example frontmatter:
 conductor-image: src/assets/images/conductor.jpg
 conductor-name: Ms. Phoebe Bitoon-Fajardo
 years-of-act: "2015–2020"
+description: A brief note about this conductor's tenure.
 notable-works:
   - event: National Choral Competition
     achievement: First Place

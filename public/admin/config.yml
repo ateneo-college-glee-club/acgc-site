@@ -21,6 +21,7 @@ collections:
       - { label: "Mission", name: "mission", widget: "string"}
       - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
       - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
+      - { label: "Conductor's Description", name: "conductor-description", widget: "text", required: false, hint: "Longer bio of the current conductor, shown in the home page spotlight." }
       - { label: "Packages", name: "packages", widget: "file", required: false}
       - { label: "Instagram", name: "instagram", widget: "string", required: false, hint: "Full profile URL, e.g. https://www.instagram.com/yourpage" }
       - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "Full page URL, e.g. https://www.facebook.com/yourpage" }
@@ -34,6 +35,7 @@ collections:
       - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
       - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
       - { label: "Years of Activity", name: "years-of-act", widget: "string"}
+      - { label: "Description", name: "description", widget: "text", required: false, hint: "Short blurb shown in this conductor's modal on the history page." }
       - label: "Notable Works"
         name: "notable-works"
         widget: "list"

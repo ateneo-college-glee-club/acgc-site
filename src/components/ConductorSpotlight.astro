@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const [infoEntry] = await getCollection('info');
+const info = infoEntry?.data;
+
+const name = info?.['conductor-name']?.trim() ?? '';
+const description = info?.['conductor-description']?.trim() ?? '';
+
+// Same asset lookup as Announcement.astro / history page: frontmatter
+// stores a path (e.g. "src/assets/images/…"), resolved here by filename.
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/**/*.{jpg,jpeg,png,webp}',
+	{ eager: true },
+);
+
+const imageByFile = new Map<string, ImageMetadata>();
+for (const [path, mod] of Object.entries(imageModules)) {
+	const file = path.split('/').pop();
+	if (file && !imageByFile.has(file)) imageByFile.set(file, mod.default);
+}
+
+const conductorImage = info?.['conductor-image']
+	? imageByFile.get(info['conductor-image'].split('/').pop() ?? '')
+	: undefined;
+
+const initials = name
+	.replace(/[^\p{L}\s]/gu, '')
+	.trim()
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((word) => word[0]?.toUpperCase())
+	.join('');
+---
+
+{
+	name && (
+		<section class="conductor-spotlight" aria-label="Our conductor">
+			<h2 class="conductor-spotlight__heading anim-rise-in" style="--delay: 0.5s">
+				Our Conductor
+			</h2>
+
+			<div class="conductor-spotlight__inner">
+				<div class="conductor-spotlight__portrait anim-rise-in" style="--delay: 0.55s">
+					{conductorImage ? (
+						<Image
+							class="conductor-spotlight__image"
+							src={conductorImage}
+							alt={`Portrait of ${name}`}
+							widths={[240, 320, 400, 480]}
+							sizes="(max-width: 900px) 70vw, 320px"
+							format="webp"
+							quality={80}
+							loading="lazy"
+						/>
+					) : (
+						<div class="conductor-spotlight__placeholder" aria-hidden="true">
+							{initials}
+						</div>
+					)}
+				</div>
+
+				<div class="conductor-spotlight__details">
+					<h3 class="conductor-spotlight__name anim-rise-in" style="--delay: 0.6s">
+						{name}
+					</h3>
+					{description && (
+						<p class="conductor-spotlight__bio anim-rise-in" style="--delay: 0.7s">
+							{description}
+						</p>
+					)}
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.conductor-spotlight {
+		box-sizing: border-box;
+		width: min(1100px, calc(100% - 2.5rem));
+		margin-inline: auto;
+		margin-top: clamp(2.5rem, 6vw, 4rem);
+		padding-inline: 1rem;
+	}
+
+	.conductor-spotlight__heading {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 1.75rem);
+		margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.6rem, 3vw, 2.25rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: #d5e7eb;
+		white-space: nowrap;
+	}
+
+	.conductor-spotlight__heading::before,
+	.conductor-spotlight__heading::after {
+		content: '';
+		flex: 1 1 0;
+		height: 0.5px;
+		background: #d5e7eb;
+	}
+
+	.conductor-spotlight__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 320px) minmax(0, 560px);
+		justify-content: center;
+		align-items: center;
+		gap: clamp(1.75rem, 5vw, 4rem);
+	}
+
+	.conductor-spotlight__portrait {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.conductor-spotlight__image,
+	.conductor-spotlight__placeholder {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border-radius: 8px;
+		box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+	}
+
+	.conductor-spotlight__image {
+		height: auto;
+		object-fit: cover;
+	}
+
+	.conductor-spotlight__placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(255, 255, 255, 0.08);
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(2.5rem, 7vw, 4rem);
+		font-weight: 700;
+		color: #d5e7eb;
+	}
+
+	.conductor-spotlight__details {
+		min-width: 0;
+	}
+
+	.conductor-spotlight__name {
+		margin: 0 0 1rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.9rem, 3.6vw, 3rem);
+		font-weight: 700;
+		line-height: 1.1;
+		color: #fff;
+		text-wrap: balance;
+	}
+
+	.conductor-spotlight__bio {
+		max-width: 60ch;
+		margin: 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+		line-height: 1.65;
+		color: rgba(255, 255, 255, 0.95);
+	}
+
+	@media (max-width: 900px) {
+		.conductor-spotlight__inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+
+		.conductor-spotlight__portrait {
+			width: min(280px, 70vw);
+			margin-inline: auto;
+		}
+
+		.conductor-spotlight__details {
+			text-align: center;
+		}
+
+		.conductor-spotlight__bio {
+			margin-inline: auto;
+		}
+	}
+</style>

@@ -16,6 +16,7 @@ const info = defineCollection({
     mission: z.string(),
     "conductor-image": z.string(),
     "conductor-name": z.string(),
+    "conductor-description": z.string().optional(),
     packages: z.string().optional(),
     instagram: optionalUrl,
     facebook: optionalUrl,
@@ -30,6 +31,7 @@ const history = defineCollection({
     "conductor-image": z.string(),
     "conductor-name": z.string(),
     "years-of-act": z.string(),
+    description: z.string().optional(),
     "notable-works": z
       .array(
         z.object({

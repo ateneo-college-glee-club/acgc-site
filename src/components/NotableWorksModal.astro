@@ -12,10 +12,12 @@ interface Props {
 	name: string;
 	/** Years of activity, e.g. "2015–2020". */
 	years: string;
+	/** Optional short bio shown above the notable works. */
+	description?: string;
 	notableWorks: NotableWork[];
 }
 
-const { id, name, years, notableWorks } = Astro.props;
+const { id, name, years, description, notableWorks } = Astro.props;
 const titleId = `${id}-title`;
 ---
 
@@ -35,23 +37,30 @@ const titleId = `${id}-title`;
 		</button>
 	</div>
 	<div class="modal__body">
-		<ul class="modal__works">
-			{
-				notableWorks.map((work) => (
-					<li class="modal__work">
-						<time class="modal__work-year">{work.year}</time>
-						<div class="modal__work-main">
-							<span class="modal__work-event">{work.event}</span>
-							{work.achievement && (
-								<span class="modal__work-achievement">
-									{work.achievement}
-								</span>
-							)}
-						</div>
-					</li>
-				))
-			}
-		</ul>
+		{
+			description?.trim() && (
+				<p class="modal__description">{description}</p>
+			)
+		}
+		{
+			notableWorks.length > 0 && (
+				<ul class="modal__works">
+					{notableWorks.map((work) => (
+						<li class="modal__work">
+							<time class="modal__work-year">{work.year}</time>
+							<div class="modal__work-main">
+								<span class="modal__work-event">{work.event}</span>
+								{work.achievement && (
+									<span class="modal__work-achievement">
+										{work.achievement}
+									</span>
+								)}
+							</div>
+						</li>
+					))}
+				</ul>
+			)
+		}
 	</div>
 </dialog>
 
@@ -201,6 +210,19 @@ const titleId = `${id}-title`;
 
 	.modal__body {
 		min-width: 0;
+	}
+
+	.modal__description {
+		margin: 0 0 1.25rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.92);
+		text-align: left;
+	}
+
+	.modal__description:last-child {
+		margin-bottom: 0;
 	}
 
 	/* Notable works: year left-aligned in its own column, no dividers. */
