@@ -3,9 +3,7 @@ season: 106
 description: >
   The oldest university choir in the Philippines, celebrating 105 years of
   Musical Excellence.
-vision: We have a vision. lorem ipsum lorem ipsumlorem ipsum lorem ipsumlorem
-  ipsum lorem ipsumlorem ipsum lorem ipsumlorem ipsum lorem ipsumlorem ipsum
-  lorem ipsumlorem ipsum lorem ipsum
+vision: We are testing
 mission: To go on a mission. lorem ipsum lorem ipsum lorem ipsum lorem
   ipsumlorem ipsum lorem ipsumlorem ipsum lorem ipsumlorem ipsum lorem
   ipsumlorem ipsum lorem ipsumlorem ipsum lorem ipsum
