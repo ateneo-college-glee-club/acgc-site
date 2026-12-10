@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 export interface NotableWork {
 	event: string;
 	achievement?: string;
@@ -8,6 +10,8 @@ export interface NotableWork {
 interface Props {
 	/** Unique dialog id; triggers reference it via `data-modal-open`. */
 	id: string;
+	/** Conductor's portrait. Omit to show an initials placeholder. */
+	image?: ImageMetadata;
 	/** Conductor's name, shown as the modal title. */
 	name: string;
 	/** Years of activity, e.g. "2015–2020". */
@@ -17,50 +21,81 @@ interface Props {
 	notableWorks: NotableWork[];
 }
 
-const { id, name, years, description, notableWorks } = Astro.props;
+const { id, image, name, years, description, notableWorks } = Astro.props;
 const titleId = `${id}-title`;
+
+const initials = name
+	.replace(/[^\p{L}\s]/gu, '')
+	.trim()
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((word) => word[0]?.toUpperCase())
+	.join('');
 ---
 
 <dialog class="modal" id={id} aria-labelledby={titleId}>
-	<div class="modal__header">
-		<div class="modal__heading">
-			<h3 class="modal__title" id={titleId}>{name}</h3>
-			<p class="modal__subtitle">{years}</p>
+	<button
+		type="button"
+		class="modal__close"
+		data-modal-close
+		aria-label="Close dialog"
+	>
+		<span aria-hidden="true">&times;</span>
+	</button>
+
+	<div class="modal__layout">
+		<div class="modal__portrait">
+			{
+				image ? (
+					<Image
+						class="modal__image"
+						src={image}
+						alt={`Portrait of ${name}`}
+						widths={[160, 240, 320]}
+						sizes="(max-width: 560px) 40vw, 200px"
+						format="webp"
+						quality={80}
+						loading="lazy"
+					/>
+				) : (
+					<div class="modal__placeholder" aria-hidden="true">
+						{initials}
+					</div>
+				)
+			}
 		</div>
-		<button
-			type="button"
-			class="modal__close"
-			data-modal-close
-			aria-label="Close dialog"
-		>
-			<span aria-hidden="true">&times;</span>
-		</button>
-	</div>
-	<div class="modal__body">
-		{
-			description?.trim() && (
-				<p class="modal__description">{description}</p>
-			)
-		}
-		{
-			notableWorks.length > 0 && (
-				<ul class="modal__works">
-					{notableWorks.map((work) => (
-						<li class="modal__work">
-							<time class="modal__work-year">{work.year}</time>
-							<div class="modal__work-main">
-								<span class="modal__work-event">{work.event}</span>
-								{work.achievement && (
-									<span class="modal__work-achievement">
-										{work.achievement}
-									</span>
-								)}
-							</div>
-						</li>
-					))}
-				</ul>
-			)
-		}
+
+		<div class="modal__content">
+			<div class="modal__heading">
+				<h3 class="modal__title" id={titleId}>{name}</h3>
+				<p class="modal__subtitle">{years}</p>
+			</div>
+			{
+				description?.trim() && (
+					<p class="modal__description">{description}</p>
+				)
+			}
+			{
+				notableWorks.length > 0 && (
+					<ul class="modal__works">
+						{notableWorks.map((work) => (
+							<li class="modal__work">
+								<time class="modal__work-year">{work.year}</time>
+								<div class="modal__work-main">
+									<span class="modal__work-event">{work.event}</span>
+									{work.achievement && (
+										<span class="modal__work-achievement">
+											{work.achievement}
+										</span>
+									)}
+								</div>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
 	</div>
 </dialog>
 
@@ -127,8 +162,8 @@ const titleId = `${id}-title`;
 		border: none;
 		outline: none;
 		padding: clamp(1.5rem, 4vw, 2rem);
-		width: min(32rem, calc(100vw - 2rem));
-		max-width: 32rem;
+		width: min(46rem, calc(100vw - 2rem));
+		max-width: 46rem;
 		max-height: min(85dvh, 42rem);
 		overflow-y: auto;
 		border-radius: 12px;
@@ -153,16 +188,49 @@ const titleId = `${id}-title`;
 		}
 	}
 
-	.modal__header {
+	.modal__layout {
+		display: grid;
+		grid-template-columns: 13rem minmax(0, 1fr);
+		align-items: start;
+		gap: clamp(1.25rem, 3vw, 2rem);
+	}
+
+	.modal__portrait {
+		min-width: 0;
+	}
+
+	.modal__image,
+	.modal__placeholder {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border-radius: 8px;
+	}
+
+	.modal__image {
+		height: auto;
+		object-fit: cover;
+	}
+
+	.modal__placeholder {
 		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1.25rem;
+		align-items: center;
+		justify-content: center;
+		background: rgba(255, 255, 255, 0.08);
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(2rem, 6vw, 3rem);
+		font-weight: 700;
+		color: #d5e7eb;
+	}
+
+	.modal__content {
+		min-width: 0;
 	}
 
 	.modal__heading {
+		padding-right: 1.75rem;
 		text-align: left;
+		margin-bottom: 1rem;
 	}
 
 	.modal__title {
@@ -184,7 +252,10 @@ const titleId = `${id}-title`;
 	}
 
 	.modal__close {
-		flex: none;
+		position: absolute;
+		top: clamp(0.75rem, 2vw, 1.25rem);
+		right: clamp(0.75rem, 2vw, 1.25rem);
+		z-index: 1;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -206,10 +277,6 @@ const titleId = `${id}-title`;
 	.modal__close:focus-visible {
 		outline: 2px solid #d5e7eb;
 		outline-offset: 2px;
-	}
-
-	.modal__body {
-		min-width: 0;
 	}
 
 	.modal__description {
@@ -272,5 +339,22 @@ const titleId = `${id}-title`;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		color: #d5e7eb;
+	}
+
+	@media (max-width: 560px) {
+		.modal__layout {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1rem;
+		}
+
+		.modal__portrait {
+			width: min(10rem, 45vw);
+			margin-inline: auto;
+		}
+
+		.modal__heading {
+			padding-inline: 1.75rem;
+			text-align: center;
+		}
 	}
 </style>
