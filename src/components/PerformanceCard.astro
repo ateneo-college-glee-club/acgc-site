@@ -215,7 +215,8 @@ const isoDate = date.toISOString().slice(0, 10);
 		align-items: center;
 		gap: 0.45rem;
 		margin-top: 1.25rem;
-		padding: 0.45rem 1rem;
+		/* No left padding so the icon sits flush with the text above it. */
+		padding: 0.45rem 1rem 0.45rem 0;
 		border-radius: 999px;
 		font-family: 'Cormorant Garamond', Georgia, serif;
 		font-size: 1rem;
@@ -224,11 +225,17 @@ const isoDate = date.toISOString().slice(0, 10);
 		text-decoration: none;
 		transition:
 			background 0.2s ease,
-			color 0.2s ease;
+			color 0.2s ease,
+			padding 0.2s ease,
+			margin 0.2s ease;
 	}
 
 	.performance-card__video:hover,
 	.performance-card__video:focus-visible {
+		/* Grow the pill to the left so the icon keeps its flush position
+		   while the background still has breathing room around it. */
+		margin-left: -1rem;
+		padding-left: 1rem;
 		background: #9ed8f2;
 		color: #0d1b26;
 	}
