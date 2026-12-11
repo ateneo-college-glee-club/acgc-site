@@ -36,6 +36,11 @@ Each collection maps to a folder of Markdown files. The filename (without `.md`)
 | `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
 | `conductor-name` | string | yes | `string` | Name of the current conductor. |
 | `conductor-description` | text | no | `string` (optional) | Longer bio of the current conductor, shown in the home page spotlight. |
+| `body-description-1` | text | no | `string` (optional) | Text-only home page section below Mission and Vision. |
+| `body-description-2` | text | no | `string` (optional) | Copy shown beside Image Showcase 1 (image on the left). |
+| `body-description-3` | text | no | `string` (optional) | Copy shown beside Image Showcase 2 (image on the right). |
+| `image-showcase-1` | image | no | `string` (optional) | Image shown on the left of Body Description 2. |
+| `image-showcase-2` | image | no | `string` (optional) | Image shown on the right of Body Description 3. |
 | `packages` | file | no | `string` (optional) | Link/path to a downloadable file. |
 | `instagram` | string | no | `string` (optional) | Instagram profile URL. |
 | `facebook` | string | no | `string` (optional) | Facebook page URL. |
@@ -59,6 +64,14 @@ conductor-name: Ms. Phoebe Bitoon-Fajardo
 conductor-description: >
   Ms. Phoebe Bitoon-Fajardo is the current conductor of the Ateneo College
   Glee Club, leading the choir through its 106th season of musical excellence.
+body-description-1: >
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+body-description-2: >
+  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+body-description-3: >
+  Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.
+image-showcase-1: src/assets/bannertest.jpg
+image-showcase-2: src/assets/background.png
 packages: /uploads/sample-packages.pdf
 instagram: https://www.instagram.com/yourpage
 facebook: https://www.facebook.com/yourpage

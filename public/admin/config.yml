@@ -22,6 +22,11 @@ collections:
       - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
       - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
       - { label: "Conductor's Description", name: "conductor-description", widget: "text", required: false, hint: "Longer bio of the current conductor, shown in the home page spotlight." }
+      - { label: "Body Description 1", name: "body-description-1", widget: "text", required: false, hint: "Text-only section shown on the home page below Mission and Vision." }
+      - { label: "Body Description 2", name: "body-description-2", widget: "text", required: false, hint: "Text shown beside Image Showcase 1 on the home page (image on the left)." }
+      - { label: "Body Description 3", name: "body-description-3", widget: "text", required: false, hint: "Text shown beside Image Showcase 2 on the home page (image on the right)." }
+      - { label: "Image Showcase 1", name: "image-showcase-1", widget: "image", required: false, hint: "Shown on the left of Body Description 2." }
+      - { label: "Image Showcase 2", name: "image-showcase-2", widget: "image", required: false, hint: "Shown on the right of Body Description 3." }
       - { label: "Packages", name: "packages", widget: "file", required: false}
       - { label: "Instagram", name: "instagram", widget: "string", required: false, hint: "Full profile URL, e.g. https://www.instagram.com/yourpage" }
       - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "Full page URL, e.g. https://www.facebook.com/yourpage" }

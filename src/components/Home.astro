@@ -1,9 +1,37 @@
 ---
+import { getCollection } from 'astro:content';
 import Hero from './Hero.astro';
 import MissionVision from './MissionVision.astro';
+import TextSection from './TextSection.astro';
+import ImageLeftSection from './ImageLeftSection.astro';
+import ImageRightSection from './ImageRightSection.astro';
 import ConductorSpotlight from './ConductorSpotlight.astro';
 import Announcement from './Announcement.astro';
 import SocialMedia from './SocialMedia.astro';
+
+const [infoEntry] = await getCollection('info');
+const info = infoEntry?.data;
+
+// Frontmatter stores image paths (e.g. "src/assets/…"); resolve them by
+// filename, matching the other home page sections.
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+	'/src/assets/**/*.{jpg,jpeg,png,webp}',
+	{ eager: true },
+);
+
+const imageByFile = new Map<string, ImageMetadata>();
+for (const [path, mod] of Object.entries(imageModules)) {
+	const file = path.split('/').pop();
+	if (file && !imageByFile.has(file)) imageByFile.set(file, mod.default);
+}
+
+function resolveImage(path: string | undefined) {
+	if (!path) return undefined;
+	return imageByFile.get(path.split('/').pop() ?? '');
+}
+
+const showcaseOne = resolveImage(info?.['image-showcase-1']);
+const showcaseTwo = resolveImage(info?.['image-showcase-2']);
 ---
 
 <div id="container">
@@ -11,7 +39,23 @@ import SocialMedia from './SocialMedia.astro';
 		<Hero />
 		
 		<Announcement />
-		
+
+		<TextSection text={info?.['body-description-1']} />
+
+		<ImageLeftSection
+			text={info?.['body-description-2']}
+			image={showcaseOne}
+			alt="Ateneo College Glee Club"
+			label="Image and text"
+		/>
+
+		<ImageRightSection
+			text={info?.['body-description-3']}
+			image={showcaseTwo}
+			alt="Ateneo College Glee Club"
+			label="Text and image"
+		/>
+
 		<MissionVision />
 
 		<ConductorSpotlight />
