@@ -114,8 +114,13 @@ notable-works:
 | `date` | datetime | yes | `Date` | Date-only picker (`YYYY-MM-DD`), defaults to the current date, coerced to a `Date` by Astro. |
 | `description` | string | no | `string` (optional) | Description of the performance. |
 | `conductor-name` | string | no | `string` (optional) | Conductor for this performance, if different from the current one. |
+| `venue` | string | no | `string` (optional) | Where the performance took place. |
+| `featured-works` | text | no | `string` (optional) | Notable works performed. Free text; line breaks are preserved. |
+| `featured-artists` | text | no | `string` (optional) | Featured artists or guests. Free text; line breaks are preserved. |
 | `images` | list (image) | no | `string[]` (optional) | List of gallery image paths. |
 | `video-link` | string | no | `string` (optional) | URL to a video recording. |
+| `facebook-link` | string | no | `string` (optional) | URL to a Facebook post about this performance. |
+| `instagram-link` | string | no | `string` (optional) | URL to an Instagram post about this performance. |
 
 Example frontmatter:
 
@@ -126,10 +131,19 @@ type: Major Work
 date: 2026-09-15
 description: Opening concert of the season.
 conductor-name: Ms. Phoebe Bitoon-Fajardo
+venue: Church of the Gesù, Ateneo de Manila University
+featured-works: |
+  Misa de Pascua — Ryan Cayabyab
+  Gloria — Antonio Vivaldi
+featured-artists: |
+  ACGC with guest soloists
+  Ateneo de Manila instrumentalists
 images:
   - src/assets/images/uploads/concert-1.jpg
   - src/assets/images/uploads/concert-2.jpg
 video-link: https://www.youtube.com/watch?v=example
+facebook-link: https://www.facebook.com/ateneocollegegleeclub/posts/example
+instagram-link: https://www.instagram.com/p/example
 ---
 ```
 

@@ -52,12 +52,17 @@ const performances = defineCollection({
     date: z.coerce.date(),
     description: z.string().optional(),
     "conductor-name": z.string().optional(),
+    venue: z.string().optional(),
+    "featured-works": z.string().optional(),
+    "featured-artists": z.string().optional(),
     // Decap list-of-images may store entries as { image: "…" } objects;
     // accept plain path strings too (hand-written entries).
     images: z
       .array(z.union([z.string(), z.object({ image: z.string() })]))
       .optional(),
     "video-link": z.string().optional(),
+    "facebook-link": optionalUrl,
+    "instagram-link": optionalUrl,
   }),
 });
 

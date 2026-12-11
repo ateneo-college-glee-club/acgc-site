@@ -1,36 +1,64 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ImageSlideshow from './ImageSlideshow.astro';
+import PerformanceModal from './PerformanceModal.astro';
 
 interface Props {
+	/** Unique id, used to target this performance's modal. */
+	id: string;
 	/** Performance name, e.g. "Misa de Pascua". */
 	name: string;
 	/** Performance type from the CMS ("Major Work" | "Event"). */
 	type: 'Major Work' | 'Event';
 	/** Date of the performance. */
 	date: Date;
-	/** Short description of the performance. */
+	/** Short description of the performance (shown in the modal). */
 	description?: string;
 	/** Name of the conductor for this performance. */
 	conductorName?: string;
-	/** Gallery images, shown in an ImageSlideshow. */
+	/** Where the performance took place. */
+	venue?: string;
+	/** Notable works performed. May contain line breaks. */
+	featuredWorks?: string;
+	/** Featured artists or guests. May contain line breaks. */
+	featuredArtists?: string;
+	/** Gallery images; the card shows the first, the modal shows them all. */
 	images?: ImageMetadata[];
 	/** Optional video link (CMS "Video link" field). */
 	videoLink?: string;
-	/** Auto-advance the slideshow. Off by default so a list of cards stays calm. */
-	autoplay?: boolean;
+	/** Optional Facebook post link (CMS "Facebook post link" field). */
+	facebookLink?: string;
+	/** Optional Instagram post link (CMS "Instagram post link" field). */
+	instagramLink?: string;
 }
 
 const {
+	id,
 	name,
 	type,
 	date,
 	description,
 	conductorName,
+	venue,
+	featuredWorks,
+	featuredArtists,
 	images = [],
 	videoLink,
-	autoplay = false,
+	facebookLink,
+	instagramLink,
 } = Astro.props;
+
+const leadImage = images[0];
+const modalId = `performance-${id}-modal`;
+const hasDetails = [conductorName, venue, featuredWorks, featuredArtists].some(
+	(value) => Boolean(value?.trim()),
+);
+const hasModalContent =
+	Boolean(description?.trim()) ||
+	hasDetails ||
+	Boolean(videoLink) ||
+	Boolean(facebookLink?.trim()) ||
+	Boolean(instagramLink?.trim());
 
 const formattedDate = new Intl.DateTimeFormat('en-PH', {
 	day: 'numeric',
@@ -43,74 +71,116 @@ const formattedDate = new Intl.DateTimeFormat('en-PH', {
 const isoDate = date.toISOString().slice(0, 10);
 ---
 
-<article class="performance-card">
-	<div class="performance-card__media">
-		{
-			images.length > 0 ? (
-				<ImageSlideshow images={images} autoplay={autoplay} loop />
-			) : (
-				<div class="performance-card__placeholder" aria-hidden="true">
-					<Icon name="lucide:music" class="performance-card__placeholder-icon" />
-				</div>
-			)
-		}
-	</div>
+<article
+	class:list={[
+		'performance-card',
+		hasModalContent && 'performance-card--clickable',
+	]}
+>
+	{
+		leadImage ? (
+			<Image
+				class="performance-card__image"
+				src={leadImage}
+				alt={`${name} performance`}
+				widths={[320, 480, 640]}
+				sizes="(max-width: 520px) 90vw, 20rem"
+				format="webp"
+				quality={78}
+				loading="lazy"
+			/>
+		) : (
+			<div class="performance-card__placeholder" aria-hidden="true">
+				<Icon name="lucide:music" class="performance-card__placeholder-icon" />
+			</div>
+		)
+	}
 
-	<div class="performance-card__details">
+	<div class="performance-card__body">
+		<h2 class="performance-card__name">{name}</h2>
+
 		<div class="performance-card__meta">
 			<span class="performance-card__type">{type}</span>
+			<span class="performance-card__meta-divider" aria-hidden="true">·</span>
 			<time class="performance-card__date" datetime={isoDate}>
-				<Icon name="lucide:calendar" class="performance-card__meta-icon" />
 				{formattedDate}
 			</time>
 		</div>
-
-		<h2 class="performance-card__name">{name}</h2>
-
-		{description && <p class="performance-card__description">{description}</p>}
-
-		{
-			conductorName && (
-				<p class="performance-card__conductor">
-					<span class="performance-card__conductor-label">Conductor</span>
-					<span class="performance-card__conductor-name">{conductorName}</span>
-				</p>
-			)
-		}
-
-		{
-			videoLink && (
-				<a
-					class="performance-card__video"
-					href={videoLink}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Icon name="lucide:play" class="performance-card__video-icon" />
-					Watch performance
-				</a>
-			)
-		}
 	</div>
+
+	{
+		hasModalContent && (
+			<button
+				type="button"
+				class="performance-card__trigger"
+				data-modal-open={modalId}
+				aria-haspopup="dialog"
+				aria-label={`View details for ${name}`}
+			/>
+		)
+	}
+
+	{
+		hasModalContent && (
+			<PerformanceModal
+				id={modalId}
+				name={name}
+				type={type}
+				date={date}
+				description={description}
+				conductorName={conductorName}
+				venue={venue}
+				featuredWorks={featuredWorks}
+				featuredArtists={featuredArtists}
+				images={images}
+				videoLink={videoLink}
+				facebookLink={facebookLink}
+				instagramLink={instagramLink}
+			/>
+		)
+	}
 </article>
 
 <style>
 	.performance-card {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		gap: clamp(1.25rem, 3vw, 2.5rem);
-		align-items: center;
+		position: relative;
+		display: flex;
+		flex-direction: column;
 		box-sizing: border-box;
 		width: 100%;
-		padding: clamp(1.25rem, 3vw, 2rem);
-		border-radius: 16px;
-		background: rgba(0, 0, 0, 0.22);
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid rgba(158, 216, 242, 0.16);
+		border-radius: 14px;
+		background: linear-gradient(
+			165deg,
+			rgba(19, 55, 92, 0.94),
+			rgba(7, 18, 32, 0.96)
+		);
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+		transition:
+			transform 0.2s ease,
+			box-shadow 0.2s ease,
+			border-color 0.2s ease;
 	}
 
-	.performance-card__media {
-		min-width: 0;
+	.performance-card--clickable:hover {
+		transform: translateY(-3px);
+		border-color: rgba(158, 216, 242, 0.4);
+		box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+	}
+
+	.performance-card__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		transition: transform 0.35s ease;
+	}
+
+	.performance-card--clickable:hover .performance-card__image {
+		transform: scale(1.03);
 	}
 
 	.performance-card__placeholder {
@@ -119,8 +189,7 @@ const isoDate = date.toISOString().slice(0, 10);
 		justify-content: center;
 		width: 100%;
 		aspect-ratio: 16 / 10;
-		border-radius: 14px;
-		background: rgba(255, 255, 255, 0.06);
+		background: rgba(255, 255, 255, 0.04);
 		color: rgba(213, 231, 235, 0.6);
 	}
 
@@ -129,130 +198,66 @@ const isoDate = date.toISOString().slice(0, 10);
 		height: 2.5rem;
 	}
 
-	.performance-card__details {
-		min-width: 0;
+	.performance-card__body {
+		padding: 0.95rem 1.1rem 1.15rem;
+		text-align: center;
+	}
+
+	.performance-card__name {
+		margin: 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+		font-weight: 700;
+		line-height: 1.15;
+		color: #fff;
+		overflow-wrap: break-word;
 	}
 
 	.performance-card__meta {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.6rem 1rem;
-		margin-bottom: 0.85rem;
+		justify-content: center;
+		gap: 0.3rem 0.55rem;
+		margin-top: 0.4rem;
 	}
 
 	.performance-card__type {
 		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 0.85rem;
+		font-size: 0.95rem;
 		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: #9ed8f2;
+	}
+
+	.performance-card__meta-divider {
+		color: rgba(213, 231, 235, 0.45);
 	}
 
 	.performance-card__date {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
 		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 1rem;
+		font-size: 0.95rem;
 		font-weight: 600;
-		letter-spacing: 0.04em;
 		color: #d5e7eb;
 	}
 
-	.performance-card__meta-icon {
-		width: 1rem;
-		height: 1rem;
-		flex: none;
+	/*
+	 * Invisible stretched trigger: the whole tile opens the modal, while
+	 * staying a real focusable button for keyboard users.
+	 */
+	.performance-card__trigger {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		padding: 0;
+		border: none;
+		border-radius: inherit;
+		background: transparent;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
 	}
 
-	.performance-card__name {
-		margin: 0 0 0.6rem;
-		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: clamp(1.5rem, 2.6vw, 2rem);
-		font-weight: 700;
-		line-height: 1.1;
-		color: #fff;
-		overflow-wrap: break-word;
-	}
-
-	.performance-card__description {
-		margin: 0 0 1.1rem;
-		max-width: 62ch;
-		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 1.1rem;
-		line-height: 1.6;
-		color: rgba(255, 255, 255, 0.92);
-	}
-
-	.performance-card__conductor {
-		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
-		margin: 0;
-	}
-
-	.performance-card__conductor-label {
-		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 0.85rem;
-		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: rgba(213, 231, 235, 0.75);
-	}
-
-	.performance-card__conductor-name {
-		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 1.25rem;
-		font-weight: 700;
-		line-height: 1.2;
-		color: #fff;
-	}
-
-	.performance-card__video {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		margin-top: 1.25rem;
-		/* No left padding so the icon sits flush with the text above it. */
-		padding: 0.45rem 1rem 0.45rem 0;
-		border-radius: 999px;
-		font-family: 'Cormorant Garamond', Georgia, serif;
-		font-size: 1rem;
-		font-weight: 700;
-		color: #9ed8f2;
-		text-decoration: none;
-		transition:
-			background 0.2s ease,
-			color 0.2s ease,
-			padding 0.2s ease,
-			margin 0.2s ease;
-	}
-
-	.performance-card__video:hover,
-	.performance-card__video:focus-visible {
-		/* Grow the pill to the left so the icon keeps its flush position
-		   while the background still has breathing room around it. */
-		margin-left: -1rem;
-		padding-left: 1rem;
-		background: #9ed8f2;
-		color: #0d1b26;
-	}
-
-	.performance-card__video-icon {
-		width: 1rem;
-		height: 1rem;
-		flex: none;
-	}
-
-	@media (max-width: 760px) {
-		.performance-card {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.performance-card__description {
-			font-size: 1rem;
-		}
+	.performance-card__trigger:focus-visible {
+		outline: 2px solid #d5e7eb;
+		outline-offset: -3px;
 	}
 </style>

@@ -1,0 +1,493 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	/** Unique dialog id; triggers reference it via `data-modal-open`. */
+	id: string;
+	/** Performance name, shown as the modal title. */
+	name: string;
+	/** Performance type from the CMS ("Major Work" | "Event"). */
+	type: 'Major Work' | 'Event';
+	/** Date of the performance. */
+	date: Date;
+	/** Short description shown above the details. */
+	description?: string;
+	/** Conductor for this performance. */
+	conductorName?: string;
+	/** Where the performance took place. */
+	venue?: string;
+	/** Notable works performed. May contain line breaks. */
+	featuredWorks?: string;
+	/** Featured artists or guests. May contain line breaks. */
+	featuredArtists?: string;
+	/** Gallery images, shown in an ImageSlideshow. */
+	images?: ImageMetadata[];
+	/** Optional video link (CMS "Video link" field). */
+	videoLink?: string;
+	/** Optional Facebook post about this performance. */
+	facebookLink?: string;
+	/** Optional Instagram post about this performance. */
+	instagramLink?: string;
+}
+
+const {
+	id,
+	name,
+	type,
+	date,
+	description,
+	conductorName,
+	venue,
+	featuredWorks,
+	featuredArtists,
+	images = [],
+	videoLink,
+	facebookLink,
+	instagramLink,
+} = Astro.props;
+
+const titleId = `${id}-title`;
+
+const formattedDate = new Intl.DateTimeFormat('en-PH', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(date);
+
+const isoDate = date.toISOString().slice(0, 10);
+
+// Optional details; blank values are skipped. Values keep any line breaks
+// editors enter in the CMS (rendered with `white-space: pre-line`).
+const details = [
+	{ label: 'Venue', value: venue },
+	{ label: 'Conductor', value: conductorName },
+	{ label: 'Featured Works', value: featuredWorks },
+	{ label: 'Featured Artists', value: featuredArtists },
+]
+	.map((detail) => ({ ...detail, value: detail.value?.trim() }))
+	.filter(
+		(detail): detail is { label: string; value: string } =>
+			Boolean(detail.value),
+	);
+---
+
+<dialog class="modal" id={id} aria-labelledby={titleId}>
+	<div class="modal__bar">
+		<button
+			type="button"
+			class="modal__close"
+			data-modal-close
+			aria-label="Close dialog"
+		>
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+
+	<div class="modal__layout">
+		<div class="modal__content">
+			<div class="modal__heading">
+				<div class="modal__meta">
+					<span class="modal__type">{type}</span>
+					<span class="modal__meta-divider" aria-hidden="true">·</span>
+					<time class="modal__date" datetime={isoDate}>{formattedDate}</time>
+				</div>
+				<h3 class="modal__title" id={titleId}>{name}</h3>
+			</div>
+			{
+				description?.trim() && (
+					<p class="modal__description">{description}</p>
+				)
+			}
+			{
+				details.length > 0 && (
+					<dl class="modal__details">
+						{details.map((detail) => (
+							<div class="modal__detail">
+								<dt class="modal__detail-label">{detail.label}</dt>
+								<dd class="modal__detail-value">{detail.value}</dd>
+							</div>
+						))}
+					</dl>
+				)
+			}
+			{
+				(videoLink ||
+					facebookLink?.trim() ||
+					instagramLink?.trim()) && (
+					<div class="modal__links">
+						{videoLink && (
+							<a
+								class="modal__link"
+								href={videoLink}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<Icon name="lucide:play" class="modal__link-icon" />
+								Watch performance
+							</a>
+						)}
+						{facebookLink?.trim() && (
+							<a
+								class="modal__link"
+								href={facebookLink}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<Icon name="simple-icons:facebook" class="modal__link-icon" />
+								View Facebook post
+							</a>
+						)}
+						{instagramLink?.trim() && (
+							<a
+								class="modal__link"
+								href={instagramLink}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<Icon
+									name="simple-icons:instagram"
+									class="modal__link-icon"
+								/>
+								View Instagram post
+							</a>
+						)}
+					</div>
+				)
+			}
+		</div>
+
+		<div class="modal__media">
+			{
+				images.length > 0 ? (
+					<div class="modal__images">
+						{images.map((image, index) => (
+							<Image
+								class="modal__image"
+								src={image}
+								alt={`${name} performance, image ${index + 1}`}
+								widths={[320, 480, 640, 800]}
+								sizes="(max-width: 720px) 90vw, 30rem"
+								format="webp"
+								quality={78}
+								loading={index === 0 ? 'eager' : 'lazy'}
+							/>
+						))}
+					</div>
+				) : (
+					<div class="modal__placeholder" aria-hidden="true">
+						<Icon name="lucide:music" class="modal__placeholder-icon" />
+					</div>
+				)
+			}
+		</div>
+	</div>
+</dialog>
+
+<!--
+	One delegated listener for every modal on the page (open / close /
+	backdrop click). Escape works natively on <dialog>. Astro includes
+	this script once per page no matter how many modals are rendered,
+	and the flag below guards against double-binding regardless.
+-->
+<script>
+	// @ts-ignore - page-wide guard flag
+	if (!window.__modalDelegated) {
+		// @ts-ignore - page-wide guard flag
+		window.__modalDelegated = true;
+
+		document.addEventListener('click', (event) => {
+			const target = event.target as HTMLElement | null;
+			if (!target?.closest) return;
+
+			// Clicks originating inside a dialog belong to the dialog only.
+			const dialogEl = target.closest<HTMLDialogElement>('dialog.modal');
+			if (dialogEl) {
+				if (target.closest('[data-modal-close]')) {
+					dialogEl.close();
+					return;
+				}
+				if (target === dialogEl) {
+					const rect = dialogEl.getBoundingClientRect();
+					const outside =
+						event.clientX < rect.left ||
+						event.clientX > rect.right ||
+						event.clientY < rect.top ||
+						event.clientY > rect.bottom;
+					if (outside) dialogEl.close();
+				}
+				return;
+			}
+
+			// Whole card trigger: fall back to the trigger inside the
+			// clickable card when the click lands on card content.
+			const card = target.closest('.conductor-card--clickable');
+			const opener =
+				target.closest<HTMLElement>('[data-modal-open]') ??
+				(card?.querySelector<HTMLElement>('[data-modal-open]') ?? null);
+			if (opener) {
+				const dialog = document.getElementById(
+					opener.dataset.modalOpen ?? '',
+				) as HTMLDialogElement | null;
+				if (dialog && !dialog.open) {
+					dialog.showModal();
+				}
+			}
+		});
+	}
+</script>
+
+<style>
+	.modal {
+		/* Dark panel matching the site palette — deliberately borderless. */
+		/* Fixed + inset + auto margins keep it centered on screen. */
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		height: fit-content;
+		border: none;
+		outline: none;
+		padding: 0;
+		width: min(56rem, calc(100vw - 2rem));
+		max-width: 56rem;
+		max-height: min(88dvh, 44rem);
+		overflow-y: auto;
+		border-radius: 12px;
+		background: linear-gradient(160deg, #12365a, #0a1f36);
+		color: #fff;
+		box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+	}
+
+	.modal::backdrop {
+		background: rgba(3, 12, 24, 0.72);
+		backdrop-filter: blur(4px);
+	}
+
+	.modal[open] {
+		animation: modal-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	@keyframes modal-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px) scale(0.98);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.modal[open] {
+			animation: none;
+		}
+	}
+
+	.modal__bar {
+		/*
+		 * The close button lives in a sticky bar so it stays reachable while
+		 * a long image stack scrolls. The bar is click-through except for
+		 * the button, and fades into the panel so content can scroll under.
+		 */
+		position: sticky;
+		top: 0;
+		z-index: 3;
+		display: flex;
+		justify-content: flex-end;
+		padding: 0.75rem 0.75rem 0.5rem;
+		background: linear-gradient(
+			180deg,
+			rgba(18, 54, 90, 0.98) 0%,
+			rgba(18, 54, 90, 0.85) 65%,
+			rgba(18, 54, 90, 0) 100%
+		);
+		pointer-events: none;
+	}
+
+	.modal__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		align-items: start;
+		gap: clamp(1.25rem, 3vw, 2rem);
+		padding: 0 clamp(1.5rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2rem);
+	}
+
+	.modal__media {
+		min-width: 0;
+	}
+
+	.modal__images {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.modal__image {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.modal__placeholder {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		background: rgba(255, 255, 255, 0.06);
+		color: rgba(213, 231, 235, 0.6);
+	}
+
+	.modal__placeholder-icon {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	.modal__content {
+		min-width: 0;
+	}
+
+	.modal__heading {
+		margin-bottom: 1rem;
+	}
+
+	.modal__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.55rem;
+		margin-bottom: 0.3rem;
+	}
+
+	.modal__type {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: #9ed8f2;
+	}
+
+	.modal__meta-divider {
+		color: rgba(213, 231, 235, 0.45);
+	}
+
+	.modal__date {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: #d5e7eb;
+	}
+
+	.modal__title {
+		margin: 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.4rem, 3vw, 1.75rem);
+		font-weight: 700;
+		line-height: 1.15;
+		color: #fff;
+		overflow-wrap: break-word;
+	}
+
+	.modal__close {
+		pointer-events: auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: none;
+		border-radius: 50%;	
+		color: #d5e7eb;
+		font-size: 1.6rem;
+		line-height: 1;
+		cursor: pointer;
+		transition:
+			color 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.modal__close:hover {
+		color: #fff;
+	}
+
+	.modal__close:focus-visible {
+		outline: 2px solid #d5e7eb;
+		outline-offset: 2px;
+	}
+
+	.modal__description {
+		margin: 0 0 1.25rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.05rem;
+		line-height: 1.6;
+		color: rgba(255, 255, 255, 0.9);
+	}
+
+	/*
+	 * Detail list: lighter label on its own line, white value below.
+	 * `pre-line` keeps line breaks editors enter for featured works and
+	 * featured artists, so each entry can sit on its own line.
+	 */
+	.modal__details {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		margin: 0;
+	}
+
+	.modal__detail {
+		min-width: 0;
+	}
+
+	.modal__detail-label {
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: rgba(213, 231, 235, 0.7);
+	}
+
+	.modal__detail-value {
+		margin: 0.1rem 0 0;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1.1rem;
+		font-weight: 600;
+		line-height: 1.45;
+		color: #fff;
+		white-space: pre-line;
+		overflow-wrap: break-word;
+	}
+
+	.modal__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem 1.5rem;
+		margin-top: 1.25rem;
+	}
+
+	.modal__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: 1rem;
+		font-weight: 700;
+		color: #9ed8f2;
+		text-decoration: none;
+	}
+
+	.modal__link:hover,
+	.modal__link:focus-visible {
+		color: #fff;
+	}
+
+	.modal__link-icon {
+		width: 1rem;
+		height: 1rem;
+		flex: none;
+	}
+
+	@media (max-width: 720px) {
+		.modal__layout {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+	}
+</style>

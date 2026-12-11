@@ -55,12 +55,17 @@ collections:
       - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}"}
       - { label: "Description", name: "description", widget: "string", required: false}
       - { label: "Conductor's Name", name: "conductor-name", widget: "string", required: false}
+      - { label: "Venue", name: "venue", widget: "string", required: false, hint: "Where the performance took place, e.g. Church of the Gesù, Ateneo de Manila University." }
+      - { label: "Featured Works", name: "featured-works", widget: "text", required: false, hint: "Notable pieces performed. One per line is fine." }
+      - { label: "Featured Artists", name: "featured-artists", widget: "text", required: false, hint: "Guests or soloists who performed. One per line is fine." }
       - label: "Images"
         name: "images"
         widget: "list"
         required: false
         field: { label: "Image", name: "image", widget: "image" }
       - { label: "Video link", name: "video-link", widget: "string", required: false}
+      - { label: "Facebook post link", name: "facebook-link", widget: "string", required: false, hint: "Full URL to the Facebook post about this performance." }
+      - { label: "Instagram post link", name: "instagram-link", widget: "string", required: false, hint: "Full URL to the Instagram post about this performance." }
   - label: "Announcements"
     name: "announcements"
     folder: "src/content/announcements"

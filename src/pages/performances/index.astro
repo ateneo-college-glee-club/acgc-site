@@ -48,17 +48,23 @@ const performances = [...performanceEntries].sort(
 				<section class="performances" aria-label="Past performances">
 					{performances.map((performance, index) => (
 						<div
-							class="anim-rise-in"
+							class="performance-item anim-rise-in"
 							style={`--delay: ${Math.min(index * 0.15, 0.45)}s`}
 						>
 							<PerformanceCard
+								id={performance.id}
 								name={performance.data.name}
 								type={performance.data.type}
 								date={performance.data.date}
 								description={performance.data.description}
 								conductorName={performance.data["conductor-name"]}
+								venue={performance.data.venue}
+								featuredWorks={performance.data["featured-works"]}
+								featuredArtists={performance.data["featured-artists"]}
 								images={resolveImages(performance.data.images)}
 								videoLink={performance.data["video-link"]}
+								facebookLink={performance.data["facebook-link"]}
+								instagramLink={performance.data["instagram-link"]}
 							/>
 						</div>
 					))}
@@ -82,8 +88,21 @@ const performances = [...performanceEntries].sort(
 
 	.performances {
 		display: flex;
-		flex-direction: column;
-		gap: clamp(1.5rem, 3vw, 2.5rem);
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-start;
+		gap: clamp(1.25rem, 2.5vw, 2rem);
+	}
+
+	/*
+	 * Gallery-style cards: each grows up to a comfortable tile width and
+	 * the group stays centered, so a partial last row (or a single entry)
+	 * doesn't hug the left edge.
+	 */
+	.performance-item {
+		flex: 1 1 18rem;
+		max-width: 20rem;
+		min-width: 0;
 	}
 
 	.placeholder {
