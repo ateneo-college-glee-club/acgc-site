@@ -96,6 +96,8 @@ const isoDate = date.toISOString().slice(0, 10);
 		)
 	}
 
+	{leadImage && <div class="performance-card__scrim" aria-hidden="true" />}
+
 	<div class="performance-card__body">
 		<h2 class="performance-card__name">{name}</h2>
 
@@ -146,17 +148,15 @@ const isoDate = date.toISOString().slice(0, 10);
 		position: relative;
 		display: flex;
 		flex-direction: column;
+		justify-content: flex-end;
 		box-sizing: border-box;
 		width: 100%;
 		min-width: 0;
+		aspect-ratio: 5 / 4;
 		overflow: hidden;
 		border: 1px solid rgba(158, 216, 242, 0.16);
 		border-radius: 14px;
-		background: linear-gradient(
-			165deg,
-			rgba(19, 55, 92, 0.94),
-			rgba(7, 18, 32, 0.96)
-		);
+		background: #0b1620;
 		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 		transition:
 			transform 0.2s ease,
@@ -165,16 +165,18 @@ const isoDate = date.toISOString().slice(0, 10);
 	}
 
 	.performance-card--clickable:hover {
-		transform: translateY(-3px);
+		/* transform: translateY(-3px); */
 		border-color: rgba(158, 216, 242, 0.4);
 		box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
 	}
 
+	/* The photo fills the whole square; the text sits on top of it. */
 	.performance-card__image {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
-		height: auto;
-		aspect-ratio: 16 / 10;
+		height: 100%;
 		object-fit: cover;
 		transition: transform 0.35s ease;
 	}
@@ -183,12 +185,28 @@ const isoDate = date.toISOString().slice(0, 10);
 		transform: scale(1.03);
 	}
 
+	/* Keeps the overlaid text readable over bright areas of the photo. */
+	.performance-card__scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(
+			to top,
+			rgba(6, 16, 24, 0.86) 0%,
+			rgba(6, 16, 24, 0.5) 32%,
+			rgba(6, 16, 24, 0) 62%
+		);
+		pointer-events: none;
+	}
+
 	.performance-card__placeholder {
+		position: absolute;
+		inset: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		width: 100%;
-		aspect-ratio: 16 / 10;
+		height: 100%;
 		background: rgba(255, 255, 255, 0.04);
 		color: rgba(213, 231, 235, 0.6);
 	}
@@ -199,8 +217,10 @@ const isoDate = date.toISOString().slice(0, 10);
 	}
 
 	.performance-card__body {
-		padding: 0.95rem 1.1rem 1.15rem;
-		text-align: center;
+		position: relative;
+		z-index: 2;
+		padding: 1rem 1.15rem 1.2rem;
+		text-align: left;
 	}
 
 	.performance-card__name {
@@ -211,15 +231,21 @@ const isoDate = date.toISOString().slice(0, 10);
 		line-height: 1.15;
 		color: #fff;
 		overflow-wrap: break-word;
+		text-shadow:
+			0 1px 2px rgba(0, 0, 0, 0.9),
+			0 2px 10px rgba(0, 0, 0, 0.65);
 	}
 
 	.performance-card__meta {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		gap: 0.3rem 0.55rem;
 		margin-top: 0.4rem;
+		text-shadow:
+			0 1px 2px rgba(0, 0, 0, 0.9),
+			0 2px 10px rgba(0, 0, 0, 0.65);
 	}
 
 	.performance-card__type {
@@ -247,7 +273,7 @@ const isoDate = date.toISOString().slice(0, 10);
 	.performance-card__trigger {
 		position: absolute;
 		inset: 0;
-		z-index: 1;
+		z-index: 3;
 		padding: 0;
 		border: none;
 		border-radius: inherit;
