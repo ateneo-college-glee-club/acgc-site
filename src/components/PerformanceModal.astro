@@ -11,6 +11,8 @@ interface Props {
 	type: 'Major Work' | 'Event';
 	/** Date of the performance. */
 	date: Date;
+	/** Optional display text for recurring or ranged dates (e.g. "Every Sunday"). */
+	dateText?: string;
 	/** Short description shown above the details. */
 	description?: string;
 	/** Conductor for this performance. */
@@ -36,6 +38,7 @@ const {
 	name,
 	type,
 	date,
+	dateText,
 	description,
 	conductorName,
 	venue,
@@ -57,14 +60,15 @@ const formattedDate = new Intl.DateTimeFormat('en-PH', {
 }).format(date);
 
 const isoDate = date.toISOString().slice(0, 10);
+const dateLabel = dateText?.trim() || formattedDate;
 
 // Optional details; blank values are skipped. Values keep any line breaks
 // editors enter in the CMS (rendered with `white-space: pre-line`).
 const details = [
 	{ label: 'Venue', value: venue },
+	{ label: 'Repertoire', value: featuredWorks },
 	{ label: 'Conductor', value: conductorName },
-	{ label: 'Featured Works', value: featuredWorks },
-	{ label: 'Featured Artists', value: featuredArtists },
+	{ label: 'Featured Artists / Soloists', value: featuredArtists },
 ]
 	.map((detail) => ({ ...detail, value: detail.value?.trim() }))
 	.filter(
@@ -91,7 +95,7 @@ const details = [
 				<div class="modal__meta">
 					<span class="modal__type">{type}</span>
 					<span class="modal__meta-divider" aria-hidden="true">·</span>
-					<time class="modal__date" datetime={isoDate}>{formattedDate}</time>
+					<time class="modal__date" datetime={isoDate}>{dateLabel}</time>
 				</div>
 				<h3 class="modal__title" id={titleId}>{name}</h3>
 			</div>

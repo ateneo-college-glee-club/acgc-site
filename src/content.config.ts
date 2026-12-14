@@ -56,6 +56,7 @@ const performances = defineCollection({
     name: z.string(),
     type: z.enum(["Major Work", "Event"]),
     date: z.coerce.date(),
+    "date-text": z.string().optional(),
     description: z.string().optional(),
     "conductor-name": z.string().optional(),
     venue: z.string().optional(),

@@ -57,13 +57,14 @@ collections:
     create: true
     fields: 
       - { label: "Name", name: "name", widget: "string"}
-      - { label: "Type", name: "type", widget: "select", options: ["Major Work", "Event"]}
-      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}"}
-      - { label: "Description", name: "description", widget: "string", required: false}
-      - { label: "Conductor's Name", name: "conductor-name", widget: "string", required: false}
+      - { label: "Type", name: "type", widget: "select", options: ["Major Work", "Event"], hint: "Major Work = organized by the ACGC; Event = an external engagement the ACGC was invited to." }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", default: "{{now}}", hint: "Used for sorting. For recurring or multi-day events, pick a representative date." }
+      - { label: "Date display text", name: "date-text", widget: "string", required: false, hint: "Optional override shown on the card and modal, e.g. \"Every Sunday\" or \"February 19–21, 2026\"." }
+      - { label: "Description", name: "description", widget: "text", required: false}
       - { label: "Venue", name: "venue", widget: "string", required: false, hint: "Where the performance took place, e.g. Church of the Gesù, Ateneo de Manila University." }
-      - { label: "Featured Works", name: "featured-works", widget: "text", required: false, hint: "Notable pieces performed. One per line is fine." }
-      - { label: "Featured Artists", name: "featured-artists", widget: "text", required: false, hint: "Guests or soloists who performed. One per line is fine." }
+      - { label: "Repertoire / Featured Works", name: "featured-works", widget: "text", required: false, hint: "Notable pieces performed. One per line is fine." }
+      - { label: "Conductor's Name", name: "conductor-name", widget: "string", required: false}
+      - { label: "Featured Artists / Soloists", name: "featured-artists", widget: "text", required: false, hint: "Guests, soloists, or musicians who performed. One per line is fine." }
       - label: "Images"
         name: "images"
         widget: "list"

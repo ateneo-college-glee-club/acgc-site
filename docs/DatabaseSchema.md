@@ -128,17 +128,20 @@ notable-works:
 | Field | Widget | Required | Astro type | Notes |
 | --- | --- | --- | --- | --- |
 | `name` | string | yes | `string` | Name of the performance. |
-| `type` | select | yes | `"Major Work" \| "Event"` | One of `Major Work` or `Event`. |
-| `date` | datetime | yes | `Date` | Date-only picker (`YYYY-MM-DD`), defaults to the current date, coerced to a `Date` by Astro. |
-| `description` | string | no | `string` (optional) | Description of the performance. |
-| `conductor-name` | string | no | `string` (optional) | Conductor for this performance, if different from the current one. |
+| `type` | select | yes | `"Major Work" \| "Event"` | `Major Work` = organized by the ACGC; `Event` = an external engagement the ACGC was invited to. |
+| `date` | datetime | yes | `Date` | Date-only picker (`YYYY-MM-DD`), defaults to the current date, coerced to a `Date` by Astro. Used for sorting. |
+| `date-text` | string | no | `string` (optional) | Optional display override for recurring or multi-day dates, e.g. `Every Sunday` or `February 19–21, 2026`. |
+| `description` | text | no | `string` (optional) | Description of the performance. |
 | `venue` | string | no | `string` (optional) | Where the performance took place. |
-| `featured-works` | text | no | `string` (optional) | Notable works performed. Free text; line breaks are preserved. |
-| `featured-artists` | text | no | `string` (optional) | Featured artists or guests. Free text; line breaks are preserved. |
+| `featured-works` | text | no | `string` (optional) | Repertoire / notable works performed. Free text; line breaks are preserved. |
+| `conductor-name` | string | no | `string` (optional) | Conductor for this performance, if different from the current one. |
+| `featured-artists` | text | no | `string` (optional) | Featured artists, soloists, or musicians. Free text; line breaks are preserved. |
 | `images` | list (image) | no | `string[]` (optional) | List of gallery image paths. |
 | `video-link` | string | no | `string` (optional) | URL to a video recording. |
 | `facebook-link` | string | no | `string` (optional) | URL to a Facebook post about this performance. |
 | `instagram-link` | string | no | `string` (optional) | URL to an Instagram post about this performance. |
+
+For recurring or multi-day events, `date` is still required for sorting; use `date-text` to show the recurrence or date range on the card and modal (for example, `Every September` or `February 19–21, 2026`).
 
 Example frontmatter:
 

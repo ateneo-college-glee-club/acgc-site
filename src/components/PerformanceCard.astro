@@ -12,6 +12,8 @@ interface Props {
 	type: 'Major Work' | 'Event';
 	/** Date of the performance. */
 	date: Date;
+	/** Optional display text for recurring or ranged dates (e.g. "Every Sunday"). */
+	dateText?: string;
 	/** Short description of the performance (shown in the modal). */
 	description?: string;
 	/** Name of the conductor for this performance. */
@@ -37,6 +39,7 @@ const {
 	name,
 	type,
 	date,
+	dateText,
 	description,
 	conductorName,
 	venue,
@@ -69,6 +72,7 @@ const formattedDate = new Intl.DateTimeFormat('en-PH', {
 
 // CMS dates are stored date-only (YYYY-MM-DD); keep the ISO date for <time>.
 const isoDate = date.toISOString().slice(0, 10);
+const dateLabel = dateText?.trim() || formattedDate;
 ---
 
 <article
@@ -105,7 +109,7 @@ const isoDate = date.toISOString().slice(0, 10);
 			<span class="performance-card__type">{type}</span>
 			<span class="performance-card__meta-divider" aria-hidden="true">·</span>
 			<time class="performance-card__date" datetime={isoDate}>
-				{formattedDate}
+				{dateLabel}
 			</time>
 		</div>
 	</div>
@@ -129,6 +133,7 @@ const isoDate = date.toISOString().slice(0, 10);
 				name={name}
 				type={type}
 				date={date}
+				dateText={dateText}
 				description={description}
 				conductorName={conductorName}
 				venue={venue}
