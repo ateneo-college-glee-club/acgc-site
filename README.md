@@ -62,7 +62,7 @@ Authorized editors can manage the site's content from the admin panel at `<your-
 | Collection | Location | What it holds |
 | --- | --- | --- |
 | Information | `src/content/info/general.md` | The single site-wide info entry: season, description, vision, mission, conductor, packages file, and social/contact links |
-| History | `src/content/history/` | One entry per conductor era, with years of activity and notable works |
+| History | `src/content/history/` | One entry per conductor tenure, with years of activity and notable works. Photos are optional; entries without one show initials. |
 | Performances | `src/content/performances/` | Major works and events |
 | Announcements | `src/content/announcements/` | Announcements (collection defined for this purpose) |
 

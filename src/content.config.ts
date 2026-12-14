@@ -12,6 +12,7 @@ const info = defineCollection({
   schema: z.object({
     season: z.number(),
     description: z.string(),
+    "history-intro": z.string().optional(),
     vision: z.string(),
     mission: z.string(),
     "conductor-image": z.string(),
@@ -33,7 +34,7 @@ const info = defineCollection({
 const history = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/history" }),
   schema: z.object({
-    "conductor-image": z.string(),
+    "conductor-image": z.string().optional(),
     "conductor-name": z.string(),
     "years-of-act": z.string(),
     description: z.string().optional(),

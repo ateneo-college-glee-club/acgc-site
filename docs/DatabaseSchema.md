@@ -31,6 +31,7 @@ Each collection maps to a folder of Markdown files. The filename (without `.md`)
 | --- | --- | --- | --- | --- |
 | `season` | number | yes | `number` | Current season number. |
 | `description` | string | yes | `string` | Short description shown on the home page. |
+| `history-intro` | text | no | `string` (optional) | Historical introduction shown at the top of the History page. |
 | `vision` | string | yes | `string` | Organization vision. |
 | `mission` | string | yes | `string` | Organization mission. |
 | `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
@@ -55,6 +56,8 @@ season: 106
 description: >
   The oldest university choir in the Philippines, celebrating 105 years of
   Musical Excellence.
+history-intro: >
+  Historical introduction shown at the top of the History page.
 vision: |
   Vision vision vision
 mission: |
@@ -87,7 +90,7 @@ email: name@example.com
 
 | Field | Widget | Required | Astro type | Notes |
 | --- | --- | --- | --- | --- |
-| `conductor-image` | image | yes | `string` | Path to the conductor's photo. |
+| `conductor-image` | image | no | `string` (optional) | Path to the conductor's photo. When omitted, the site shows the conductor's initials instead. |
 | `conductor-name` | string | yes | `string` | Name of the conductor for this period. |
 | `years-of-act` | string | yes | `string` | Years of activity (for example, `2010–2015`). |
 | `description` | text | no | `string` (optional) | Short blurb shown in this conductor's modal on the history page. |
@@ -114,6 +117,8 @@ notable-works:
     year: 2019
 ---
 ```
+
+`conductor-image` is optional; entries without a photo are still valid and render an initials placeholder on the History page.
 
 ### `performances` — Performances
 

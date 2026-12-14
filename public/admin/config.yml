@@ -17,6 +17,7 @@ collections:
     fields:
       - { label: "Season", name: "season", widget: "number"}
       - { label: "Description", name: "description", widget: "string"}
+      - { label: "History Intro", name: "history-intro", widget: "text", required: false, hint: "Historical introduction shown at the top of the History page." }
       - { label: "Vision", name: "vision", widget: "string"}
       - { label: "Mission", name: "mission", widget: "string"}
       - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
@@ -37,7 +38,7 @@ collections:
     folder: "src/content/history"
     create: true
     fields:
-      - { label: "Conductor's Image", name: "conductor-image", widget: "image"}
+      - { label: "Conductor's Image", name: "conductor-image", widget: "image", required: false, hint: "Optional portrait. Leave blank to show the conductor's initials." }
       - { label: "Conductor's Name", name: "conductor-name", widget: "string"}
       - { label: "Years of Activity", name: "years-of-act", widget: "string"}
       - { label: "Description", name: "description", widget: "text", required: false, hint: "Short blurb shown in this conductor's modal on the history page." }

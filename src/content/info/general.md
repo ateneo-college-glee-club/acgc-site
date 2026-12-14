@@ -2,6 +2,15 @@
 season: 106
 description: The oldest university choir in the Philippines, celebrating 106
   years of Musical Excellence.
+history-intro: >-
+  The Ateneo College Glee Club is the oldest university choir in the
+  Philippines. Organized in 1921, shortly after the American Jesuits took over
+  the administration of Ateneo Municipal de Manila, the choir was founded
+  primarily to provide liturgical music at San Ignacio Church in old
+  Intramuros. Under its first conductor, Jose Mossegeld Santiago, the Glee
+  Club established its early repertoire and performed in Ateneo's first
+  musical productions. From these beginnings, the ACGC has carried more than
+  a century of musical excellence across the Philippines and the world.
 vision: The Ateneo de Manila College Glee Club aims to inculcate discipline, responsibility, determination, cooperation and humility, inspire passion, and enhance the potential of its members through membership training, creative repertoire selection, music scholarship, and performance.
 mission: The Ateneo de Manila College Glee Club is a non-stock, non-profit organization composed of bona fide Ateneo students and guests that aims to promote appreciation for choral music; to uphold Filipino faith and culture; and to aid its members in their personal formation towards fully becoming men and women for others.
 body-description-1: >-

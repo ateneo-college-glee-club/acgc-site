@@ -5,6 +5,8 @@ import PageTitleDesc from "../../components/PageTitleDesc.astro";
 import ConductorCard from "../../components/ConductorCard.astro";
 
 const history = await getCollection("history");
+const [infoEntry] = await getCollection("info");
+const historyIntro = infoEntry?.data["history-intro"]?.trim();
 
 // Same asset lookup as Announcement.astro: frontmatter stores a path
 // (e.g. "src/assets/images/…"), resolved here by filename.
@@ -19,22 +21,40 @@ for (const [path, mod] of Object.entries(imageModules)) {
 	if (file && !imageByFile.has(file)) imageByFile.set(file, mod.default);
 }
 
-const startYear = (years: string) =>
-	Number.parseInt(years.match(/\d{4}/)?.[0] ?? "", 10) || 0;
+const tenureYears = (years: string) => {
+	const matches = [...years.matchAll(/\d{4}/g)].map((match) =>
+		Number(match[0]),
+	);
+	const start = matches[0] ?? 0;
+	const end = matches[1] ?? start;
+	return { start, end };
+};
 
-// Oldest tenure first; entries without a parseable year keep file order.
-const conductors = [...history].sort(
-	(a, b) => startYear(a.data["years-of-act"]) - startYear(b.data["years-of-act"]),
-);
+// Latest tenure first; overlapping tenures are ordered by their end year.
+const conductors = [...history].sort((a, b) => {
+	const aYears = tenureYears(a.data["years-of-act"]);
+	const bYears = tenureYears(b.data["years-of-act"]);
+	return bYears.start - aYears.start || bYears.end - aYears.end;
+});
 ---
 
 <MainLayout>
 	<PageTitleDesc
 		title="Our History"
-		description="The Ateneo College Glee Club is the oldest university choir in the Philippines. 
-		Beneath tells the story of 105 years of musical excellence."
+		description="The story of the Ateneo College Glee Club, told through the conductors who shaped its sound across more than a century."
 	/>
 	<main class="page">
+		{
+			historyIntro && (
+				<section
+					class="history-intro anim-rise-in"
+					style="--delay: 0.45s"
+					aria-label="History of the Ateneo College Glee Club"
+				>
+					<p class="history-intro__body">{historyIntro}</p>
+				</section>
+			)
+		}
 		{
 			conductors.length > 0 ? (
 				<section class="conductors anim-rise-in" style="--delay: 0.5s" aria-label="Conductors">
@@ -45,7 +65,7 @@ const conductors = [...history].sort(
 								id={conductor.id}
 								image={
 									imageByFile.get(
-										conductor.data["conductor-image"].split("/").pop() ?? "",
+										conductor.data["conductor-image"]?.split("/").pop() ?? "",
 									)
 								}
 								name={conductor.data["conductor-name"]}
@@ -80,6 +100,21 @@ const conductors = [...history].sort(
 		font-size: 1.15rem;
 		line-height: 1.6;
 		color: rgba(255, 255, 255, 0.92);
+	}
+
+	.history-intro {
+		margin: 0 0 clamp(2rem, 5vw, 3rem);
+	}
+
+	.history-intro__body {
+		max-width: 72ch;
+		margin: 0 auto;
+		font-family: 'Cormorant Garamond', Georgia, serif;
+		font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+		line-height: 1.65;
+		text-align: center;
+		color: rgba(255, 255, 255, 0.95);
+		white-space: pre-line;
 	}
 
 	.conductors__title {
